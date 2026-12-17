@@ -1,0 +1,31 @@
+# Tailgate (Next.js)
+
+With no settings it runs as a demo: sample crew, data saved on one device. To connect your crew:
+
+1. **Supabase** (free): make a project, open SQL Editor, paste in `database.sql`, run it once. If you already ran it, skip this.
+   Under Authentication > Sign In / Providers > Email, turn off "Confirm email".
+2. **Vercel** > your project > Settings > Environment Variables. Add both, for Production:
+   - `NEXT_PUBLIC_SUPABASE_URL`, e.g. https://abcdefgh.supabase.co
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, starts with `sb_publishable_`. Never use the `sb_secret_` key.
+3. **Redeploy** from the Deployments page. The settings only take effect on a new deployment.
+4. On each iPhone: open the link in Safari, Share > Add to Home Screen, open it from the icon, create an account, then start or join a crew.
+
+Update: push to `main` on GitHub. Vercel builds it and puts it live.
+
+| Where | What |
+| --- | --- |
+| `app/` | Page, layout, styles, install manifest |
+| `components/Tailgate.js` | Screen shell, starts the app in the browser |
+| `lib/tailgate.js` | Data, location sharing, map, logs, forms |
+| `lib/season-tables.js` | Season dates for all of Ontario. New dates are needed each year |
+| `lib/seasons.js` | Works out what is open in a zone on a day |
+| `app/zones/[kind]/route.js` | Zone boundaries for the map, from the Ontario government |
+| `public/sw.js` | Lets the app open without signal |
+| `database.sql` | Tables and access rules |
+
+The app opens on Home: who is sharing, what is in season in your last zones, the next trip and your open tasks.
+Hunt and Fish > Seasons starts with a map. Tap a zone, or "Use my location", to see what is open there.
+Season dates cover every WMU and FMZ in Ontario, copied December 17, 2026. Fishing uses the 2027 rules. They are a guide: the official summaries are what count.
+Positions can be old or wrong. Never use them to judge a safe shot or as an emergency plan.
+
+Run it on a computer: `npm install`, then `npm run dev`. Keep Next.js patched: `npm install next@latest`.

@@ -1,0 +1,61 @@
+'use client';
+import { useEffect } from 'react';
+import { seasons } from '../lib/seasons';
+
+let started = false; // React runs effects twice in development; the app must only start once.
+
+export default function Tailgate() {
+  useEffect(() => {
+    if (started) return;
+    started = true;
+    (async () => {
+      const [{ startTailgate }, leaflet] = await Promise.all([
+        import('../lib/tailgate'),
+        import('leaflet').catch(() => null), // without it the logs still work, only the map is missing
+      ]);
+      startTailgate({
+        L: leaflet && (leaflet.default ?? leaflet),
+        seasons,
+        config: {
+          url: process.env.NEXT_PUBLIC_SUPABASE_URL,
+          key: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+        },
+      });
+    })();
+  }, []);
+
+  // This shell renders once. lib/tailgate.js fills it in and keeps it up to date.
+  return (
+    <>
+      <header>
+        <button id="crewBtn" aria-label="Crew and settings"><span id="crewName">Tailgate</span> ▾</button>
+        <span id="net" role="status"></span>
+      </header>
+      <div id="demo" hidden>Demo with sample data, saved on this device only. Add the two Supabase settings to connect your crew.</div>
+      <div id="bar" role="status" hidden><span id="barText"></span><button id="stop">Stop</button></div>
+      <main>
+        <section id="s-home"></section>
+        <section id="s-map" hidden>
+          <div id="mapbox">
+            <div id="map"></div>
+            <div id="maptools">
+              <button id="locate">Find me</button>
+              <button id="addPin">Add pin</button>
+              <button id="share" className="go">Share my location</button>
+            </div>
+            <div id="place" hidden><i></i><div><button id="placeNo">Cancel</button><button id="placeYes" className="go">Pin this spot</button></div></div>
+          </div>
+          <div id="people"></div>
+        </section>
+        <section id="s-hunt" hidden></section>
+        <section id="s-fish" hidden></section>
+        <section id="s-camp" hidden></section>
+        <section id="s-work" hidden></section>
+      </main>
+      <nav id="nav"></nav>
+      <dialog id="dlg"></dialog>
+      <div id="gate" hidden></div>
+      <div id="toast" role="alert" hidden></div>
+    </>
+  );
+}
