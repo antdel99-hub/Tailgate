@@ -70,3 +70,6 @@ input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);ba
 .adds{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.adds button{display:grid;justify-items:center;gap:4px;padding:10px 0;font-size:14px}
 @media(min-width:800px){main>section:not(#s-map){padding-inline:calc(50% - 360px)}dialog{margin:auto;border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pics{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.pics img{width:72px;height:72px;object-fit:cover;border-radius:8px;background:var(--field);display:block}
+.pics button{padding:0;min-height:0;position:relative;background:none}.pics button::after{content:'×';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#000b;color:#fff;line-height:22px;font-size:17px}
+#ph{display:grid;gap:4px}#ph>b{font-size:15px}.btn{display:block;text-align:center;padding:11px 16px;border-radius:10px;background:var(--field);cursor:pointer;margin-top:4px}.btn input{position:absolute;opacity:0;width:1px;height:1px}

@@ -125,6 +125,17 @@ create policy edit on public.locations for update to authenticated
   with check (user_id = auth.uid() and public.is_member(crew_id) and expires_at < now() + interval '13 hours');
 create policy del on public.locations for delete to authenticated using (user_id = auth.uid());
 
+-- Photos: private, one folder per crew. Only that crew can see or add them; whoever added one, or the crew owner, can delete it.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+  values ('photos', 'photos', false, 5242880, array['image/jpeg']);
+create policy "crew sees photos" on storage.objects for select to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] in (select crew_id::text from public.members where user_id = auth.uid()));
+create policy "crew adds photos" on storage.objects for insert to authenticated
+  with check (bucket_id = 'photos' and (storage.foldername(name))[1] in (select crew_id::text from public.members where user_id = auth.uid()));
+create policy "photo deletes" on storage.objects for delete to authenticated
+  using (bucket_id = 'photos' and (owner_id = auth.uid()::text
+    or (storage.foldername(name))[1] in (select id::text from public.crews where owner = auth.uid())));
+
 revoke all on public.crews, public.members, public.records, public.locations from anon, authenticated;
 grant select, delete on public.crews, public.members to authenticated;
 grant select, delete, insert, update (title, data) on public.records to authenticated;

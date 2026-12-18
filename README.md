@@ -20,6 +20,7 @@ Update: push to `main` on GitHub. Vercel builds it and puts it live.
 | `lib/season-tables.js` | Season dates for all of Ontario. New dates are needed each year |
 | `lib/seasons.js` | Works out what is open in a zone on a day |
 | `lib/species.js` | Species suggested when adding a hunt or a catch. Add or remove names here |
+| `lib/photo.js` | Shrinks a photo on the phone before upload and strips its location details. Photos are stored privately per crew in Supabase Storage |
 | `lib/geocode.js` | Address suggestions while typing, from Natural Resources Canada (free, Canada only). What is typed is sent to geolocator.api.geo.ca |
 | `app/zones/[kind]/route.js` | Zone boundaries for the map, from the Ontario government |
 | `public/sw.js` | Lets the app open without signal |
