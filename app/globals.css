@@ -62,7 +62,7 @@ input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);ba
 .here{margin:10px 0 14px;padding:12px 14px;border:2px solid var(--blaze);border-radius:12px}.here a{color:inherit;font-weight:600}.date{margin:4px 0 8px}
 .item p.cur{color:var(--ink);font-weight:600}.badge{flex:none;font-size:14px;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--field)}.badge.on{background:var(--blaze);color:#140800}
 .fine{font-size:14px;color:var(--soft)}.fine a{color:inherit;font-weight:600}.stale{background:var(--field);color:var(--bad);font-weight:600;padding:10px 12px;border-radius:10px}
-.hi{margin:0}.icon{width:44px;padding:0;display:grid;place-items:center;font-size:28px}.hello{display:flex;align-items:center;gap:12px}.sec{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:22px 0 6px}
+.hi{margin:0}.icon{width:44px;padding:0;display:grid;place-items:center;font-size:28px}.hello{display:flex;align-items:center;gap:12px}#gps p{margin:0 0 6px}.sec{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:22px 0 6px}
 .grp{background:var(--field);border-radius:14px;overflow:hidden}
 .grp button{display:flex;align-items:center;gap:12px;width:100%;background:none;border-radius:0;padding:12px 14px;text-align:left;font-weight:400}.grp button+button{border-top:1px solid var(--line)}
 .dot{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--spruce);color:#fff;flex:none}
