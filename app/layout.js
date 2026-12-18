@@ -3,7 +3,7 @@ import './globals.css';
 
 export const metadata = {
   title: 'Tailgate',
-  description: 'Hunting, fishing, camping and work for your crew, on one map.',
+  description: 'Hunting, fishing and camping for your crew, on one map.',
   applicationName: 'Tailgate',
   robots: { index: false, follow: false },
   icons: { icon: '/icon.png', apple: '/icon.png' },

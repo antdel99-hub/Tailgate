@@ -9,8 +9,7 @@ button{min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:v
 button.go{background:var(--blaze);color:#140800}button.bad{color:var(--bad)}button:disabled{opacity:.5}
 :focus-visible{outline:3px solid var(--blaze);outline-offset:2px}
 header{background:var(--spruce);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;display:flex;align-items:center;gap:10px}
-header button{background:#ffffff1f;color:#fff;display:flex;gap:8px;align-items:center;max-width:65%}
-header button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#crewName{min-height:44px;display:flex;align-items:center;padding-left:4px;max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #net{margin-left:auto;font-size:14px;text-align:right}
 #bar{display:flex;align-items:center;gap:10px;background:var(--blaze);color:#140800;padding:6px 12px;font-weight:600;font-size:15px}
 #bar button{margin-left:auto;background:#140800;color:#fff}
@@ -41,6 +40,15 @@ h1{font-size:30px;line-height:1.1;margin:0;letter-spacing:-.02em}h2{font-size:20
 #people small{display:block;color:var(--soft);font-size:13px;padding:4px 0}
 .mk{transform:translate(-50%,-100%);position:absolute;white-space:nowrap;background:var(--c);color:#fff;font:600 13px/1 system-ui;padding:6px 8px;border-radius:8px;border:2px solid #fff;box-shadow:0 2px 6px #0007}
 .mk.old{opacity:.65}.mk.p{--c:#12332a}.mk.u{--c:#b83f00}.mk.me{--c:#1558d6}
+/* A bubble standing in for several pins */
+.mk.cl{--c:#12332a;transform:translate(-50%,-50%);min-width:40px;height:40px;padding:0 10px;border:3px solid #fff;border-radius:20px;display:grid;place-items:center;font-size:16px;box-shadow:0 0 0 4px #12332a55,0 2px 6px #0007;cursor:pointer}
+.plist>div+div{border-top:1px solid #0002;margin-top:10px;padding-top:10px}
+/* Find me and Add pin: square buttons like Leaflet's Layers button above them */
+#mapbtns{display:grid;gap:10px;clear:both}
+#mapbtns button{width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;background:#fff;color:#10201b;border-radius:5px;box-shadow:0 1px 5px #0006}
+.leaflet-touch #mapbtns button{width:48px;height:48px;border:2px solid #0003;background-clip:padding-box;box-shadow:none}
+#mapbtns .i{width:24px;height:24px}#locate .fill{fill:#1558d6;stroke:#1558d6}#locate.busy .i{animation:finding 1s ease-in-out infinite}
+@keyframes finding{50%{opacity:.3}}
 .leaflet-popup-content{font:16px/1.4 system-ui}.leaflet-popup-content a{font-weight:600}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0}
 dialog::backdrop{background:#0008}

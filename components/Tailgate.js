@@ -28,7 +28,7 @@ export default function Tailgate() {
   return (
     <>
       <header>
-        <button id="crewBtn" aria-label="Crew and settings"><span id="crewName">Tailgate</span> ▾</button>
+        <b id="crewName">Tailgate</b>
         <span id="net" role="status"></span>
       </header>
       <div id="demo" hidden>Demo with sample data, saved on this device only. Add the two Supabase settings to connect your crew.</div>
@@ -39,9 +39,11 @@ export default function Tailgate() {
           <div id="mapbox">
             <div id="map"></div>
             <div id="mapsearch"><input id="mq" type="search" placeholder="Search an address or town" autoComplete="off" enterKeyHint="search" /><div id="mqs" className="sug" hidden></div></div>
+            <div id="mapbtns" className="leaflet-control">
+              <button id="locate" aria-label="Find me" title="Find me"></button>
+              <button id="addPin" aria-label="Add pin" title="Add pin"></button>
+            </div>
             <div id="maptools">
-              <button id="locate">Find me</button>
-              <button id="addPin">Add pin</button>
               <button id="share" className="go">Share my location</button>
             </div>
             <div id="place" hidden><i></i><div><button id="placeNo">Cancel</button><button id="placeYes" className="go">Pin this spot</button></div></div>
@@ -51,7 +53,6 @@ export default function Tailgate() {
         <section id="s-hunt" hidden></section>
         <section id="s-fish" hidden></section>
         <section id="s-camp" hidden></section>
-        <section id="s-work" hidden></section>
         <section id="s-settings" hidden></section>
       </main>
       <nav id="nav"></nav>

@@ -27,8 +27,10 @@ Update: push to `main` on GitHub. Vercel builds it and puts it live.
 | `database.sql` | Tables and access rules |
 | `upgrades/` | One-time changes for a database set up with an older `database.sql` |
 
-The app opens on Home: what is in season in your last zones, the next trip, your next task and the crew's latest logs. The button at the top left of Home opens Settings: light or dark mode, saved on each phone.
+The app opens on Home: the next trip, what is in season in your last zones, the crew card and the crew's latest logs. The crew card lists everyone in the crew (tap a name for their profile) and opens the invite code, leaderboard, switching crews and sign out. The button at the top left of Home opens Settings: light or dark mode, saved on each phone.
+Camp has trips, tasks and the gear list. A task or a gear item can go with a trip, and each trip shows how many of its tasks are still open.
 When adding a hunt, catch or trip, the buttons under Spot or Address pin it on the crew map, where you are or at a spot picked on the map. A trip address opens in Maps.
+On the map, the square buttons under Layers find you and add a pin. Pins that would overlap join into one numbered bubble: zoom in, or tap the bubble, to split them up.
 Hunt and Fish > Seasons starts with a map. Tap a zone, or "Use my location", to see what is open there.
 Season dates cover every WMU and FMZ in Ontario, copied December 17, 2026. Fishing uses the 2027 rules. They are a guide: the official summaries are what count.
 Positions can be old or wrong. Never use them to judge a safe shot or as an emergency plan.
