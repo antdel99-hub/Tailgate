@@ -75,3 +75,4 @@ input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);ba
 #ph{display:grid;gap:4px}#ph>b{font-size:15px}.btn{display:block;text-align:center;padding:11px 16px;border-radius:10px;background:var(--field);cursor:pointer;margin-top:4px}.btn input{position:absolute;opacity:0;width:1px;height:1px}
 #mapsearch{position:absolute;left:10px;right:60px;top:10px;z-index:1000}#mapsearch input{background:var(--bg);box-shadow:0 2px 8px #0005}#mapsearch .sug{margin-top:4px;box-shadow:0 2px 8px #0005}
 .leaflet-popup-content button{min-height:36px;padding:6px 12px;margin-top:6px;background:var(--blaze);color:#140800}
+.sug p{margin:0;padding:10px 12px;background:var(--bg)}
