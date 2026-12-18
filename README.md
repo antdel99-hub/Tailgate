@@ -2,7 +2,7 @@
 
 With no settings it runs as a demo: sample crew, data saved on one device. To connect your crew:
 
-1. **Supabase** (free): make a project, open SQL Editor, paste in `database.sql`, run it once. If you already ran it, skip this.
+1. **Supabase** (free): make a project, open SQL Editor, paste in `database.sql`, run it once. If you already ran it, run any file in `upgrades/` newer than your setup instead.
    Under Authentication > Sign In / Providers > Email, turn off "Confirm email".
 2. **Vercel** > your project > Settings > Environment Variables. Add both, for Production:
    - `NEXT_PUBLIC_SUPABASE_URL`, e.g. https://abcdefgh.supabase.co
@@ -24,6 +24,7 @@ Update: push to `main` on GitHub. Vercel builds it and puts it live.
 | `app/zones/[kind]/route.js` | Zone boundaries for the map, from the Ontario government |
 | `public/sw.js` | Lets the app open without signal |
 | `database.sql` | Tables and access rules |
+| `upgrades/` | One-time changes for a database set up with an older `database.sql` |
 
 The app opens on Home: what is in season in your last zones, the next trip, your next task and the crew's latest logs. The button at the top left of Home opens Settings: light or dark mode, saved on each phone.
 When adding a hunt, catch or trip, the buttons under Spot or Address pin it on the crew map, where you are or at a spot picked on the map. A trip address opens in Maps.

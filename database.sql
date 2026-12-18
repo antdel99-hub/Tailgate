@@ -43,9 +43,11 @@ create function public.is_owner(c uuid) returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.crews where id = c and owner = auth.uid())
 $$;
+-- 6-digit invite code not already in use.
 create function public.new_code() returns text
 language sql volatile set search_path = '' as $$
-  select upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 12))
+  select x from (select lpad(floor(random() * 1000000)::int::text, 6, '0') x from generate_series(1, 50)) s
+  where not exists (select 1 from public.crews where code = s.x) limit 1
 $$;
 create function public.create_crew(crew_name text, my_name text) returns uuid
 language plpgsql security definer set search_path = '' as $$
@@ -57,13 +59,21 @@ begin
   insert into public.members values (c, auth.uid(), trim(my_name));
   return c;
 end $$;
+-- Wrong codes are counted so 6 digits can't be guessed: 10 misses locks joining for an hour.
+create table public.join_tries (
+  user_id uuid not null default auth.uid(),
+  at timestamptz not null default now()
+);
 create function public.join_crew(invite text, my_name text) returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare c uuid;
 begin
   if auth.uid() is null then raise exception 'Sign in first'; end if;
-  select id into c from public.crews where code = upper(trim(invite));
-  if c is null then raise exception 'That invite code did not match a crew'; end if;
+  delete from public.join_tries where at < now() - interval '1 hour';
+  if (select count(*) from public.join_tries where user_id = auth.uid()) >= 10 then
+    raise exception 'Too many wrong codes. Try again in an hour.'; end if;
+  select id into c from public.crews where code = regexp_replace(invite, '\D', '', 'g');
+  if c is null then insert into public.join_tries default values; return null; end if;
   insert into public.members values (c, auth.uid(), trim(my_name))
     on conflict (crew_id, user_id) do update set name = excluded.name;
   return c;
@@ -76,6 +86,14 @@ begin
   delete from public.members where crew_id = c and user_id = person;
   update public.crews set code = public.new_code() where id = c;
 end $$;
+-- Anyone can change their own name; only the owner can rename the crew.
+create function public.edit_crew(c uuid, crew_name text, my_name text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.is_member(c) then raise exception 'Not allowed'; end if;
+  update public.members set name = trim(my_name) where crew_id = c and user_id = auth.uid();
+  if public.is_owner(c) then update public.crews set name = trim(crew_name) where id = c; end if;
+end $$;
 create function public.touch() returns trigger language plpgsql set search_path = '' as $$
 begin new.updated_at = now(); return new; end $$;
 create trigger touch before update on public.records for each row execute function public.touch();
@@ -84,6 +102,7 @@ alter table public.crews enable row level security;
 alter table public.members enable row level security;
 alter table public.records enable row level security;
 alter table public.locations enable row level security;
+alter table public.join_tries enable row level security;
 
 create policy read on public.crews for select to authenticated using (public.is_member(id));
 create policy del on public.crews for delete to authenticated using (owner = auth.uid());
@@ -112,5 +131,5 @@ grant select, delete, insert, update (title, data) on public.records to authenti
 grant select, insert, update, delete on public.locations to authenticated;
 revoke execute on all functions in schema public from public, anon;
 grant execute on function public.is_member, public.is_owner, public.create_crew,
-  public.join_crew, public.remove_member to authenticated;
+  public.join_crew, public.edit_crew, public.remove_member to authenticated;
 commit;
