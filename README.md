@@ -23,7 +23,7 @@ Update: push to `main` on GitHub. Vercel builds it and puts it live.
 | `public/sw.js` | Lets the app open without signal |
 | `database.sql` | Tables and access rules |
 
-The app opens on Home: who is sharing, what is in season in your last zones, the next trip and your open tasks.
+The app opens on Home: what is in season in your last zones, the next trip, your next task and the crew's latest logs. Settings sets light or dark mode, saved on each phone.
 Hunt and Fish > Seasons starts with a map. Tap a zone, or "Use my location", to see what is open there.
 Season dates cover every WMU and FMZ in Ontario, copied December 17, 2026. Fishing uses the 2027 rules. They are a guide: the official summaries are what count.
 Positions can be old or wrong. Never use them to judge a safe shot or as an emergency plan.

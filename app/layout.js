@@ -14,5 +14,11 @@ export const metadata = {
 export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#12332a' };
 
 export default function RootLayout({ children }) {
-  return <html lang="en"><body>{children}</body></html>;
+  // Sets the saved light or dark choice before the page paints, so it never flashes the other one. Settings in lib/tailgate.js changes it.
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('tg.theme'))||'system'}catch{}" }} /></head>
+      <body>{children}</body>
+    </html>
+  );
 }

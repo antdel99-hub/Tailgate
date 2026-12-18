@@ -51,6 +51,7 @@ export default function Tailgate() {
         <section id="s-fish" hidden></section>
         <section id="s-camp" hidden></section>
         <section id="s-work" hidden></section>
+        <section id="s-settings" hidden></section>
       </main>
       <nav id="nav"></nav>
       <dialog id="dlg"></dialog>
