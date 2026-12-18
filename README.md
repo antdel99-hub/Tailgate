@@ -20,6 +20,7 @@ Update: push to `main` on GitHub. Vercel builds it and puts it live.
 | `lib/season-tables.js` | Season dates for all of Ontario. New dates are needed each year |
 | `lib/seasons.js` | Works out what is open in a zone on a day |
 | `lib/species.js` | Species suggested when adding a hunt or a catch. Add or remove names here |
+| `lib/geocode.js` | Address suggestions while typing, from Photon (OpenStreetMap). What is typed is sent to photon.komoot.io |
 | `app/zones/[kind]/route.js` | Zone boundaries for the map, from the Ontario government |
 | `public/sw.js` | Lets the app open without signal |
 | `database.sql` | Tables and access rules |
