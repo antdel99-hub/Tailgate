@@ -38,6 +38,7 @@ export default function Tailgate() {
         <section id="s-map" hidden>
           <div id="mapbox">
             <div id="map"></div>
+            <div id="mapsearch"><input id="mq" type="search" placeholder="Search an address or town" autoComplete="off" enterKeyHint="search" /><div id="mqs" className="sug" hidden></div></div>
             <div id="maptools">
               <button id="locate">Find me</button>
               <button id="addPin">Add pin</button>
