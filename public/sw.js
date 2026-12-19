@@ -1,9 +1,15 @@
-// Keeps the app itself openable without signal. Map tiles and crew data are not stored here.
-const C = 'tailgate-next-4', SHELL = ['/', '/icon.png', '/manifest.webmanifest'];
+// Keeps the app itself openable without signal, and the map tiles saved for a trip (Save map for offline). Crew data is not stored here.
+const C = 'tailgate-next-4', T = 'tailgate-tiles', SHELL = ['/', '/icon.png', '/manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C && x !== T).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
+  // Map tiles saved for offline: the saved copy first. Any subdomain (a, b, c) matches the copy saved under a.
+  if (e.request.method === 'GET' && /tile\.opentopomap\.org|arcgisonline\.com|tile\.openstreetmap\.org/.test(u.host)) {
+    const key = e.request.url.replace(/\/\/[abc]\.tile\.opentopomap/, '//a.tile.opentopomap');
+    e.respondWith(caches.open(T).then(c => c.match(key)).then(hit => hit || fetch(e.request)));
+    return;
+  }
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   e.respondWith((async () => {
     const c = await caches.open(C);

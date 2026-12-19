@@ -43,6 +43,7 @@ export default function Tailgate() {
             <div id="mapbtns" className="leaflet-control">
               <button id="locate" aria-label="Find me" title="Find me"></button>
               <button id="addPin" aria-label="Add pin" title="Add pin"></button>
+              <button id="pinFilter" aria-label="Filter pins" title="Filter pins"></button>
             </div>
             <div id="maptools">
               <button id="share" className="go">Share my location</button>
