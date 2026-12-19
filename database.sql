@@ -17,7 +17,7 @@ create table public.members (
 create table public.records (
   id uuid primary key default gen_random_uuid(),
   crew_id uuid not null references public.crews on delete cascade,
-  kind text not null check (kind in ('pin','hunt','fish','trip','gear','job','task')),
+  kind text not null check (kind in ('pin','hunt','fish','trip','gear','job','task','food','list','event')),
   title text not null check (char_length(title) between 1 and 200),
   data jsonb not null default '{}' check (pg_column_size(data) < 20000),
   created_by uuid default auth.uid() references auth.users on delete set null,
@@ -103,6 +103,12 @@ begin
   if my_photo is not null and my_photo not like 'avatars/' || auth.uid()::text || '/%' then raise exception 'Not allowed'; end if;
   update public.members set name = trim(my_name), photo = my_photo where user_id = auth.uid();
 end $$;
+-- Who can see an entry: everyone in the crew, unless its data has "see", a list of people.
+-- An empty list means only the person who made it. They always see their own.
+create function public.can_see(by uuid, data jsonb) returns boolean
+language sql stable set search_path = '' as $$
+  select by = auth.uid() or coalesce(jsonb_typeof(data->'see'), '') <> 'array' or (data->'see') ? (auth.uid()::text)
+$$;
 create function public.touch() returns trigger language plpgsql set search_path = '' as $$
 begin new.updated_at = now(); return new; end $$;
 create trigger touch before update on public.records for each row execute function public.touch();
@@ -118,13 +124,14 @@ create policy del on public.crews for delete to authenticated using (owner = aut
 create policy read on public.members for select to authenticated using (public.is_member(crew_id));
 create policy leave on public.members for delete to authenticated
   using (user_id = auth.uid() and not public.is_owner(crew_id));
-create policy read on public.records for select to authenticated using (public.is_member(crew_id));
+create policy read on public.records for select to authenticated
+  using (public.is_member(crew_id) and public.can_see(created_by, data));
 create policy add on public.records for insert to authenticated
   with check (public.is_member(crew_id) and created_by = auth.uid());
 create policy edit on public.records for update to authenticated
-  using (public.is_member(crew_id)) with check (public.is_member(crew_id));
+  using (public.is_member(crew_id) and public.can_see(created_by, data)) with check (public.is_member(crew_id));
 create policy del on public.records for delete to authenticated
-  using (public.is_member(crew_id) and (created_by = auth.uid() or public.is_owner(crew_id)));
+  using (public.is_member(crew_id) and public.can_see(created_by, data) and (created_by = auth.uid() or public.is_owner(crew_id)));
 create policy read on public.locations for select to authenticated
   using (user_id = auth.uid() or (public.is_member(crew_id) and expires_at > now()));
 create policy add on public.locations for insert to authenticated
@@ -134,11 +141,13 @@ create policy edit on public.locations for update to authenticated
   with check (user_id = auth.uid() and public.is_member(crew_id) and expires_at < now() + interval '13 hours');
 create policy del on public.locations for delete to authenticated using (user_id = auth.uid());
 
--- Photos: private, one folder per crew. Only that crew can see or add them; whoever added one, or the crew owner, can delete it.
+-- Photos: private, one folder per crew. Only that crew can add them; whoever added one, or the crew owner, can delete it.
+-- A photo can be seen by whoever added it, or by anyone who can see an entry it belongs to, so a secret pin's photos stay secret.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
   values ('photos', 'photos', false, 5242880, array['image/jpeg']);
 create policy "crew sees photos" on storage.objects for select to authenticated
-  using (bucket_id = 'photos' and (storage.foldername(name))[1] in (select crew_id::text from public.members where user_id = auth.uid()));
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] in (select crew_id::text from public.members where user_id = auth.uid())
+    and (owner_id = auth.uid()::text or exists (select 1 from public.records r where r.crew_id::text = (storage.foldername(name))[1] and r.data->'photos' ? name)));
 create policy "crew adds photos" on storage.objects for insert to authenticated
   with check (bucket_id = 'photos' and (storage.foldername(name))[1] in (select crew_id::text from public.members where user_id = auth.uid()));
 create policy "photo deletes" on storage.objects for delete to authenticated
@@ -151,11 +160,23 @@ create policy "crewmates see faces" on storage.objects for select to authenticat
 create policy "add own face" on storage.objects for insert to authenticated
   with check (bucket_id = 'photos' and (storage.foldername(name))[1] = 'avatars' and (storage.foldername(name))[2] = auth.uid()::text);
 
+-- Phone notifications: one row per phone that turned them on, with that person's reminder choices.
+create table public.push_subs (
+  endpoint text primary key check (char_length(endpoint) < 1000),
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  sub jsonb not null check (pg_column_size(sub) < 4000),
+  prefs jsonb not null default '{}' check (pg_column_size(prefs) < 20000),
+  updated_at timestamptz not null default now()
+);
+alter table public.push_subs enable row level security;
+create policy own on public.push_subs for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
 revoke all on public.crews, public.members, public.records, public.locations from anon, authenticated;
+grant select, insert, update, delete on public.push_subs to authenticated;
 grant select, delete on public.crews, public.members to authenticated;
 grant select, delete, insert, update (title, data) on public.records to authenticated;
 grant select, insert, update, delete on public.locations to authenticated;
 revoke execute on all functions in schema public from public, anon;
 grant execute on function public.is_member, public.is_owner, public.create_crew,
-  public.join_crew, public.edit_crew, public.remove_member, public.edit_profile to authenticated;
+  public.join_crew, public.edit_crew, public.remove_member, public.edit_profile, public.can_see to authenticated;
 commit;

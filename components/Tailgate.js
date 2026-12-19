@@ -19,6 +19,7 @@ export default function Tailgate() {
         config: {
           url: process.env.NEXT_PUBLIC_SUPABASE_URL,
           key: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+          vapid: process.env.NEXT_PUBLIC_VAPID_KEY, // public key for phone notifications; without it they stay off
         },
       });
     })();
@@ -53,7 +54,10 @@ export default function Tailgate() {
         <section id="s-hunt" hidden></section>
         <section id="s-fish" hidden></section>
         <section id="s-camp" hidden></section>
+        <section id="s-trip" hidden></section>
+        <section id="s-crew" hidden></section>
         <section id="s-settings" hidden></section>
+        <section id="s-remind" hidden></section>
       </main>
       <nav id="nav"></nav>
       <dialog id="dlg"></dialog>

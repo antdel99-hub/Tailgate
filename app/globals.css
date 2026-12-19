@@ -91,4 +91,36 @@ input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);ba
 .av{position:relative;border-radius:50%;overflow:hidden;font-weight:700;background:var(--spruce);color:#fff;display:grid;place-items:center;flex:none}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.av img:not([src]){display:none}
 .mid{width:56px;height:56px;font-size:24px}.big{width:120px;height:120px;font-size:48px;margin:0 auto 4px}
 #pf{display:grid;gap:10px}
+/* Map pins by type: an icon when zoomed out, the name beside it closer in, and the first photo underneath closest in */
+.mk{--c:#12332a}.mk.t-fish{--c:#1558d6}.mk.t-hunt,.mk.t-stand{--c:#b83f00}.mk.t-hazard{--c:#b3261e}
+.mk.ic{width:34px;height:34px;padding:0;border-radius:50% 50% 50% 4px;transform:translate(-50%,-100%) translateY(-4px) rotate(-45deg);display:grid;place-items:center}
+.mk.ic .i{width:19px;height:19px;transform:rotate(45deg)}.mk.ic.sm{width:28px;height:28px}.mk.ic.sm .i{width:16px;height:16px}
+.mk.lb{width:max-content;display:grid;grid-template-columns:auto auto;align-items:center;gap:5px;padding:4px 8px 4px 4px;border-radius:17px}
+.mk.lb .mi{width:24px;height:24px;border-radius:50%;background:#fff3;display:grid;place-items:center}.mk.lb .mi .i{width:16px;height:16px}
+.mk.lb img{grid-column:1/-1;width:130px;height:86px;object-fit:cover;border-radius:10px;display:block;margin:2px 0 0}.mk.lb img:not([src]){display:none}
+/* The maps in forms and on a trip */
+.fmap,.tmap{height:230px;border-radius:12px;overflow:hidden;position:relative;isolation:isolate;background:var(--field)}.fmap{margin-bottom:6px}.tmap{height:240px;margin:14px 0 6px}
+.lab{display:grid;gap:4px}.lt{font-weight:600;font-size:15px}.fh{margin:8px 0 -4px;font-size:17px}
+.meas[data-u=imperial] .met,.meas[data-u=metric] .imp{display:none}.meas select{flex:0 0 auto;width:auto}
+.see{border:1px solid var(--line);border-radius:10px;padding:8px 12px 12px;display:grid;gap:8px;margin:0}.see legend{font-weight:600;font-size:15px;padding:0 4px}.see .pick{display:grid;gap:8px;padding-left:38px}
+/* Trips */
+.tinfo p{margin:4px 0;color:var(--soft)}.tinfo a{color:inherit;font-weight:600}.linkb{background:none;padding:0;min-height:0;color:inherit;text-decoration:underline}
+.tseg{margin-top:16px}.tseg small{font-weight:700;background:var(--blaze);color:#140800;border-radius:9px;padding:0 6px;font-size:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}.tools button{min-height:38px;padding:6px 12px;font-size:15px}
+.top h2{margin:16px 0 0}.row.tight{flex:none;gap:8px}.row.tight>*{flex:none}.row.tight button:not(.go){width:44px;padding:0;display:grid;place-items:center}
+.sugg{display:grid;gap:10px;max-height:52dvh;overflow-y:auto}.sugg small{color:var(--soft);font-size:14px}.sugg h3{margin:8px 0 0}
+.lrow{display:flex;gap:8px;margin-bottom:8px}.lrow>button:first-child{flex:1;display:grid;text-align:left;font-weight:400}.lrow small{color:var(--soft);font-size:14px}
+/* The calendar */
+.calnav{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}.calnav button{width:44px;padding:0;font-size:24px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal .dow{text-align:center;font-size:13px;font-weight:700;color:var(--soft)}
+.cal button{min-height:48px;padding:4px 0;display:grid;justify-items:center;align-content:start;gap:3px;font-weight:600;border-radius:9px}.cal button.now{box-shadow:inset 0 0 0 2px var(--blaze)}.cal button.sel{background:var(--spruce);color:#fff}
+.cal i{display:flex;gap:2px;height:6px}.cal i b,.legend b,.kdot{width:6px;height:6px;border-radius:50%;display:inline-block;background:var(--k)}
+.legend b{margin:0 4px 0 10px}.legend b:first-child{margin-left:0}.kdot{width:10px;height:10px;margin-top:7px;flex:none}.ev{align-items:flex-start}
+.k-trip{--k:#2e7d4f}.k-event{--k:var(--blaze)}.k-task{--k:#7a5af5}.k-season{--k:#1558d6}.k-licence{--k:#b3261e}
+/* Crew */
+.faces{display:flex;flex:none}.faces .av{width:34px;height:34px;font-size:15px;border:2px solid var(--field)}.faces .av+.av{margin-left:-12px}
+.act{align-items:center}.act .av,.rank .av{width:34px;height:34px;font-size:15px}.stats.rec small{display:block;font-weight:600}.stats.rec b{font-size:20px;margin:2px 0}
+.manage{background:var(--field);border-radius:12px;padding:12px 14px;margin-bottom:10px}#s-crew .row,#s-crew>.bad,#s-crew>button{margin-top:10px}#s-crew>button{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:flex;align-items:center;gap:6px;background:var(--field);border-radius:20px;padding:6px 12px;font-weight:400;cursor:pointer}.chip input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--blaze)}
+#s-remind label{margin-bottom:10px}.licf{display:grid;gap:8px;margin-top:10px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats div{background:var(--field);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--soft)}.stats b{display:block;font-size:26px;color:var(--ink)}

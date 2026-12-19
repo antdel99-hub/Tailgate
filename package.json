@@ -3,5 +3,5 @@
   "version": "1.0.0",
   "private": true,
   "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
-  "dependencies": { "leaflet": "1.9.4", "next": "16.5.2", "react": "^19.2.8", "react-dom": "^19.2.8" }
+  "dependencies": { "leaflet": "1.9.4", "next": "16.5.2", "react": "^19.2.8", "react-dom": "^19.2.8", "web-push": "^3.6.7" }
 }

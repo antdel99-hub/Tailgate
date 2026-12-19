@@ -13,3 +13,17 @@ self.addEventListener('fetch', e => {
     catch (x) { const hit = await c.match(e.request) || (e.request.mode === 'navigate' && await c.match('/')); if (hit) return hit; throw x; }
   })());
 });
+// Reminders sent each morning by app/api/push/route.js.
+self.addEventListener('push', e => {
+  let m = {};
+  try { m = e.data ? e.data.json() : {}; } catch { m = { body: e.data?.text() }; }
+  e.waitUntil(self.registration.showNotification(m.title || 'Tailgate', { body: m.body || '', icon: '/icon.png', badge: '/icon.png', tag: m.tag, data: { url: m.url || '/' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (all[0]) return all[0].focus();
+    return self.clients.openWindow(e.notification.data?.url || '/');
+  })());
+});
