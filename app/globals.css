@@ -193,3 +193,11 @@ nav .dx{display:none}
 @media print{body{display:block;height:auto;overflow:visible;padding:0!important;background:#fff;color:#000;font-size:13px}
   body>*:not(#print){display:none!important}#print{display:block}#print h1{font-size:24px}#print h2{font-size:16px;margin:16px 0 4px;border-bottom:1px solid #999}#print ul{margin:0;padding-left:0;list-style:none}#print li{margin:2px 0}}
 .grp .item.out>button{width:auto;flex:none;display:block;border-radius:10px;padding:8px 14px;background:var(--blaze);color:#140800;font-weight:600}.grp .item.out .linkb{width:auto;display:inline;padding:0;background:none;color:inherit;text-decoration:underline;font-weight:600}
+/* Thinner bottom bar: smaller buttons, and it tucks part way into the home-indicator space (2026-12-19) */
+nav{padding:2px 4px max(4px,calc(env(safe-area-inset-bottom) - 16px))}
+nav button{min-height:44px;padding:2px 0 0;gap:1px;font-size:11px;line-height:1.2}
+nav button .i{width:46px;height:26px;padding:2px 12px;border-radius:13px}
+/* Top bar: the crew name sits clear of the status bar and the blur iPhone puts over the top edge of the page */
+header{padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:6px;min-height:0}
+#crewName{min-height:36px}
+@media(min-width:900px){nav{padding:12px 10px}nav button{min-height:44px;padding:0 12px;font-size:15px;gap:12px}nav button .i{width:22px;height:22px;padding:0}header{padding:0 18px}}
