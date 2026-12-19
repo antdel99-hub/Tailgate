@@ -141,3 +141,16 @@ Answer as many as you like, short answers are fine. They decide what gets built 
 18. Is Tailgate just for your crew, or would you like other crews to use it someday?
 19. Would you ever want other provinces or states?
 20. Any budget for paid services (better maps, text messages for overdue alerts), or should everything stay free?
+
+## Your answers (Dec 19)
+
+- **Phone and crew:** iPhone 12, 13 or 14, opened from the Home Screen icon, dark mode, text size fine. A crew of 2 to 4, all on iPhones, out every few weeks.
+- **What you do:** mostly camping and trips, on crown land, in the backcountry and on private land that's becoming a hunt property. You hunt deer, bear, turkey and small game, mostly with rifle or shotgun, and fish by boat and through the ice.
+- **Signal:** spotty, so everything should work offline.
+- **Look:** map-first like onX or HuntStand, and open to the Map.
+- **Build first:** drawing on the map (lines and areas), crown land, property lines, wind arrows and lake depth layers, and a distance tool.
+- **Also wanted:** a trip weather forecast, a blood-trail log, trail cam sightings (no photos) and a lake depth map. Best conditions is maybe later.
+- **Use now:** Outside today. The leaderboard is annoying or unused.
+- **Privacy:** more control than "Only me". Someone outside the crew, like a spouse, should be able to see Heading out.
+- **Audience:** friends and friends of friends now, the App Store someday. Free services only.
+- **Workflow:** I build, show screenshots and ask before pushing.
