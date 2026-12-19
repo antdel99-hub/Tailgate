@@ -230,3 +230,4 @@ header{padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:6px;min-
 .wmk{transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;width:max-content;pointer-events:none;color:#fff;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000c)}
 .wmk svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .wmk b{font:700 10px/1 system-ui;opacity:.95}
+.spk{max-height:240px;overflow-y:auto;overscroll-behavior:contain}
