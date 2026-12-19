@@ -31,6 +31,7 @@ Update: push to `main` on GitHub. Vercel builds it and puts it live.
 | `app/api/push/route.js` | The morning job (`vercel.json`, 12:00 UTC) that sends due reminders to phones with notifications on |
 | `lib/photo.js` | Shrinks a photo on the phone before upload and strips its location details. Photos are stored privately per crew in Supabase Storage |
 | `lib/geocode.js` | Address suggestions while typing, from Natural Resources Canada (free, Canada only). What is typed is sent to geolocator.api.geo.ca |
+| `app/shoot/route.js` | The map's Shooting restrictions layer: parks, federal areas, First Nation reserves and town parks from the Ontario GeoHub, plus town firearms bylaw areas (Ottawa, Brant County, Bradford West Gwillimbury, New Tecumseth). Add a town to `TOWNS` when it publishes its bylaw map. Kept for 30 days |
 | `app/zones/[kind]/route.js` | Zone boundaries for the map, from the Ontario government |
 | `public/sw.js` | Lets the app open without signal |
 | `database.sql` | Tables and access rules |
@@ -41,6 +42,7 @@ Camp lists trips. Each trip has a type, a location with a map showing the crew's
 Reminders: each person picks how far ahead for seasons, trips, crew reminders, tasks and licences, which seasons to watch in their zones, and their licence expiry dates (kept on that phone). With notifications on, the morning job sends what is due.
 When adding a hunt, catch, trip or pin, tap the map in the form to set the spot, or use where you are. A trip address opens in Maps. A hunt asks for a tag number only for species that need one.
 On the map, the square buttons under Layers find you and add a pin. Pins have a type (camp spot, fishing spot, stand, trail cam, boat launch, hiking, ATV and more) and show its icon when zoomed out, the name closer in and the first photo closest in. A pin can be seen by the whole crew, only you, or people you pick; this is enforced by the database, photos included. Pins that would overlap join into one numbered bubble: zoom in, or tap the bubble, to split them up.
+Layers > Shooting restrictions shades where shooting is banned (red), limited (orange: check the rules) or needs permission (purple: First Nation reserves). Tap the map to see what applies at a spot and which town it's in. It never marks anywhere as fine to shoot: most town bylaws aren't published as map data, and rules like distances from roads and houses can't be drawn.
 Hunt and Fish > Seasons starts with a map. Tap a zone, or "Use my location", to see what is open there.
 Season dates cover every WMU and FMZ in Ontario, copied December 17, 2026. Fishing uses the 2027 rules. They are a guide: the official summaries are what count.
 Positions can be old or wrong. Never use them to judge a safe shot or as an emergency plan.
