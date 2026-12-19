@@ -9,6 +9,7 @@ With no settings it runs as a demo: sample crew, data saved on one device. To co
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, starts with `sb_publishable_`. Never use the `sb_secret_` key.
 3. **Redeploy** from the Deployments page. The settings only take effect on a new deployment.
 4. On each iPhone: open the link in Safari, Share > Add to Home Screen, open it from the icon, create an account, then start or join a crew.
+   "Remember me on this phone" (ticked to start) keeps you signed in between visits. Untick it on a phone you share: the sign-in then ends when Tailgate is closed, and the crew's data is cleared from that phone.
 
 Update: push to `main` on GitHub. Vercel builds it and puts it live.
 
