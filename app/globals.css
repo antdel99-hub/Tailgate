@@ -231,3 +231,4 @@ header{padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:6px;min-
 .wmk svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .wmk b{font:700 10px/1 system-ui;opacity:.95}
 .spk{max-height:240px;overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:900px){.wmk b{font-size:13px}.wmk svg{stroke-width:2.200}}
