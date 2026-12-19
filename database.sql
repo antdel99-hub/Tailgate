@@ -11,6 +11,7 @@ create table public.members (
   crew_id uuid not null references public.crews on delete cascade,
   user_id uuid not null references auth.users on delete cascade,
   name text not null check (char_length(name) between 1 and 40),
+  photo text check (char_length(photo) < 200),   -- profile picture, the same on every crew they're in
   primary key (crew_id, user_id)
 );
 create table public.records (
@@ -94,6 +95,14 @@ begin
   update public.members set name = trim(my_name) where crew_id = c and user_id = auth.uid();
   if public.is_owner(c) then update public.crews set name = trim(crew_name) where id = c; end if;
 end $$;
+-- Change your own name and picture in all your crews at once. The picture must be in your own folder.
+create function public.edit_profile(my_name text, my_photo text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'Sign in first'; end if;
+  if my_photo is not null and my_photo not like 'avatars/' || auth.uid()::text || '/%' then raise exception 'Not allowed'; end if;
+  update public.members set name = trim(my_name), photo = my_photo where user_id = auth.uid();
+end $$;
 create function public.touch() returns trigger language plpgsql set search_path = '' as $$
 begin new.updated_at = now(); return new; end $$;
 create trigger touch before update on public.records for each row execute function public.touch();
@@ -135,6 +144,12 @@ create policy "crew adds photos" on storage.objects for insert to authenticated
 create policy "photo deletes" on storage.objects for delete to authenticated
   using (bucket_id = 'photos' and (owner_id = auth.uid()::text
     or (storage.foldername(name))[1] in (select id::text from public.crews where owner = auth.uid())));
+-- Profile pictures: avatars/<person>/..., seen by anyone who shares a crew with that person; only they can add their own.
+create policy "crewmates see faces" on storage.objects for select to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = 'avatars' and (storage.foldername(name))[2] in
+    (select o.user_id::text from public.members o join public.members m on m.crew_id = o.crew_id where m.user_id = auth.uid()));
+create policy "add own face" on storage.objects for insert to authenticated
+  with check (bucket_id = 'photos' and (storage.foldername(name))[1] = 'avatars' and (storage.foldername(name))[2] = auth.uid()::text);
 
 revoke all on public.crews, public.members, public.records, public.locations from anon, authenticated;
 grant select, delete on public.crews, public.members to authenticated;
@@ -142,5 +157,5 @@ grant select, delete, insert, update (title, data) on public.records to authenti
 grant select, insert, update, delete on public.locations to authenticated;
 revoke execute on all functions in schema public from public, anon;
 grant execute on function public.is_member, public.is_owner, public.create_crew,
-  public.join_crew, public.edit_crew, public.remove_member to authenticated;
+  public.join_crew, public.edit_crew, public.remove_member, public.edit_profile to authenticated;
 commit;

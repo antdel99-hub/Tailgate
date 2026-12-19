@@ -28,7 +28,7 @@ Update: push to `main` on GitHub. Vercel builds it and puts it live.
 | `database.sql` | Tables and access rules |
 | `upgrades/` | One-time changes for a database set up with an older `database.sql` |
 
-The app opens on Home: the next trip, what is in season in your last zones, the crew card and the crew's latest logs. The crew card lists everyone in the crew (tap a name for their profile) and opens the invite code, leaderboard, switching crews and sign out. The button at the top left of Home opens Settings: light or dark mode, saved on each phone.
+The app opens on Home: the next trip, what is in season in your last zones, the crew card and the crew's latest logs. The crew card lists everyone in the crew (tap a name for their profile) and opens the invite code, leaderboard, switching crews and sign out. The button at the top left of Home opens Settings: your profile (picture and name, the same in every crew you're in, seen by your crewmates) and light or dark mode, saved on each phone. Profile pictures are stored privately in Supabase Storage under `avatars/`.
 Camp has trips, tasks and the gear list. A task or a gear item can go with a trip, and each trip shows how many of its tasks are still open.
 When adding a hunt, catch or trip, the buttons under Spot or Address pin it on the crew map, where you are or at a spot picked on the map. A trip address opens in Maps.
 On the map, the square buttons under Layers find you and add a pin. Pins that would overlap join into one numbered bubble: zoom in, or tap the bubble, to split them up.

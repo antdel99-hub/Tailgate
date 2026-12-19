@@ -87,4 +87,8 @@ input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);ba
 .sug p{margin:0;padding:10px 12px;background:var(--bg)}
 .who{background:none;padding:0;min-height:0;border-radius:0;font-weight:700;text-align:left;color:var(--ink)}.who::after{content:' ›';color:var(--soft)}
 .rank{align-items:center}.rank>span{width:22px;color:var(--soft);font-weight:700}.rank>b{font-size:18px}
+/* Profile pictures: a circle with the photo, or the first letter of the name */
+.av{position:relative;border-radius:50%;overflow:hidden;font-weight:700;background:var(--spruce);color:#fff;display:grid;place-items:center;flex:none}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.av img:not([src]){display:none}
+.mid{width:56px;height:56px;font-size:24px}.big{width:120px;height:120px;font-size:48px;margin:0 auto 4px}
+#pf{display:grid;gap:10px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats div{background:var(--field);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--soft)}.stats b{display:block;font-size:26px;color:var(--ink)}
