@@ -340,3 +340,4 @@ nav button{font-stretch:88%;font-weight:600}
 #people::before{content:none!important}
 #people small{display:block;margin:0;font-size:13px;line-height:1.4}
 .wmk b{font-size:13px}.wmk svg{stroke-width:2.2}
+dialog:focus{outline:none}
