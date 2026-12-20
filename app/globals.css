@@ -198,8 +198,8 @@ nav{padding:2px 4px max(4px,calc(env(safe-area-inset-bottom) - 16px))}
 nav button{min-height:44px;padding:2px 0 0;gap:1px;font-size:11px;line-height:1.2}
 nav button .i{width:46px;height:26px;padding:2px 12px;border-radius:13px}
 /* Top bar: the crew name sits clear of the status bar and the blur iPhone puts over the top edge of the page */
-header{padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:6px;min-height:0}
-#crewName{min-height:36px}
+header{padding-top:calc(env(safe-area-inset-top) + 2px);padding-bottom:2px;min-height:0}
+#crewName{min-height:34px}
 @media(min-width:900px){nav{padding:12px 10px}nav button{min-height:44px;padding:0 12px;font-size:15px;gap:12px}nav button .i{width:22px;height:22px;padding:0}header{padding:0 18px}}
 /* ---- Weather on Home (three styles while choosing) ---- */
 .wxcard{background:var(--field);border-radius:14px;padding:14px}
