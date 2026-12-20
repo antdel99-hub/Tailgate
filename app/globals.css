@@ -263,7 +263,10 @@ main section>.grp+.item,main section>.grp+h3{margin-top:8px}
   header #net{width:auto}
   #crewName{font-size:18px}
   nav{top:0;width:84px;padding:10px 8px;gap:2px;border-right:1px solid var(--line)}
-  nav::before{content:"";display:block;flex:none;width:40px;height:40px;margin:2px auto 10px;border-radius:12px;background:var(--blaze) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23140800' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20h18L12 4z'/%3E%3Cpath d='M12 20v-6'/%3E%3C/svg%3E") center/22px no-repeat}
+  /* The logo is the Home button on a computer */
+  nav button[data-t=home],nav button[data-t=home][aria-current=page]{flex:none;width:44px;height:44px;min-height:44px;margin:0 auto 10px;padding:0;font-size:0;border-radius:12px;box-shadow:none;background:var(--blaze) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23140800' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20h18L12 4z'/%3E%3Cpath d='M12 20v-6'/%3E%3C/svg%3E") center/22px no-repeat}
+  nav button[data-t=home] .i{display:none}
+  nav button[data-t=home]:hover{filter:brightness(1.08)}
   nav button{flex-direction:column;justify-content:center;gap:4px;min-height:62px;padding:6px 0;font-size:11px;text-align:center}
   nav button .i{width:24px;height:24px}
   nav button[aria-current=page]{background:#ffffff14;color:#fff;box-shadow:inset 3px 0 0 var(--blaze)}
