@@ -221,6 +221,8 @@ header{padding-top:calc(env(safe-area-inset-top) + 2px);padding-bottom:2px;min-h
 @media(min-width:900px){.tiles{grid-template-columns:repeat(4,1fr)}}
 .wxbar{margin-top:8px;padding:8px 14px 10px}.wxbar .lbar{margin-top:2px}
 .wxbar+.wxh{background:var(--field);border-radius:14px;margin:8px 0 0;padding:10px 6px}
+/* Outside today: where the weather is for */
+.wxwhere{display:flex;align-items:center;gap:10px;margin:0 0 10px}.wxwhere .i{width:22px;height:22px;color:var(--blaze);flex:none}.wxwhere span{display:grid}.wxwhere b{font-size:16px}.wxwhere small{color:var(--soft);font-size:13px}
 /* Forecast switch: Hourly, Week, 2 weeks */
 .wxf{background:var(--field);border-radius:14px;margin:8px 0 0;padding:8px 6px 10px}
 .wxf .wxh{background:none;margin:8px 0 0;padding:0 0 4px}
