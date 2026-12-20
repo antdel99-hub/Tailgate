@@ -341,3 +341,28 @@ nav button{font-stretch:88%;font-weight:600}
 #people small{display:block;margin:0;font-size:13px;line-height:1.4}
 .wmk b{font-size:13px}.wmk svg{stroke-width:2.2}
 dialog:focus{outline:none}
+
+/* Game and catch log: field cards */
+.item.lg{display:block;padding:14px 14px 12px}
+.lg .lgtop{display:flex;gap:10px;align-items:flex-start}.lg .lgtop>div{flex:1;min-width:0}
+.lg b.lt{display:inline;font-size:19px}
+.badge{display:inline-block;font-size:12.500px;font-weight:700;padding:3px 9px;border-radius:99px;vertical-align:2px;white-space:nowrap}
+.badge.hot{background:var(--blaze);color:#1a0b00}.badge.ok{background:var(--spruce);color:#fff}.badge.no{background:var(--line);color:var(--ink)}
+.lg .when{color:var(--soft);font-size:14px;margin-top:3px}
+.lg .ied{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--bg);color:var(--soft);flex:none}
+.lg .ied .i{width:18px;height:18px}
+.lg .stats{display:flex;gap:8px;margin:12px 0 8px;flex-wrap:wrap}
+.lg .stats div{background:var(--bg);border-radius:10px;padding:7px 12px}
+.lg .stats b{display:block;font-stretch:76%;font-weight:800;font-size:24px;line-height:1.05}
+.lg .stats small{color:var(--soft);font-size:12.500px}
+.lg .ri{display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:15px;line-height:1.38}
+.lg .ri .i{width:17px;height:17px;flex:none;margin-top:2px;color:var(--head)}
+.lg .ri .s{color:var(--soft)}
+.lg .lnote{border-left:3px solid var(--head);padding:1px 0 1px 10px;margin:10px 0 4px;color:var(--ink);font-size:15px}
+.lg .foot{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.500px;color:var(--soft)}
+.lg .foot .av{width:24px;height:24px;font-size:12px;border:0}
+/* Map scale and credits: themed like the map buttons; the scale sits above the credits so neither covers the other */
+.leaflet-bottom.leaflet-left{bottom:26px}
+.leaflet-control-scale-line{text-shadow:none!important;background:var(--glass)!important;color:var(--ink)!important;border-color:var(--ink)!important;font-family:inherit;font-weight:600;font-size:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.leaflet-container .leaflet-control-attribution{background:var(--glass);color:var(--soft);border-radius:8px 0 0 0;padding:2px 8px;font-family:inherit;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.leaflet-container .leaflet-control-attribution a{color:var(--head)}
