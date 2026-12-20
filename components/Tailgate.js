@@ -63,6 +63,7 @@ export default function Tailgate() {
         <section id="s-crew" hidden></section>
         <section id="s-settings" hidden></section>
         <section id="s-remind" hidden></section>
+        <section id="s-loadout" hidden></section>
       </main>
       <nav id="nav"></nav>
       <dialog id="dlg"></dialog>
