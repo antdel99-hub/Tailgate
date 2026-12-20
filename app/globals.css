@@ -447,3 +447,8 @@ main>section#s-home .cols{columns:auto;display:flex;flex-direction:column}
 .spwhy{margin:6px 0;padding-left:18px;display:grid;gap:4px}
 
 #drawbar.spmin .splist{display:none}
+.gpatd{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.gpatd summary{font-weight:700;font-size:14px;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.gpat{margin:6px 0 0;display:grid;gap:8px}.gpat div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;font-size:14px}.gpat dt{color:var(--soft)}.gpat dd{margin:0;font-weight:600}.gpat small{display:block;font-weight:400;color:var(--soft);font-size:12.5px}
+.gpatneed{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}.gpatneed b{color:var(--ink)}
+dialog .gpatneed{border:0;padding:0;margin:0}
+#drawbar .spsave{margin:-2px 0 8px;font-size:13.5px;color:var(--soft)}#drawbar .spsave .linkb{min-height:32px;font-size:13.5px;font-weight:600;color:var(--ink)}
