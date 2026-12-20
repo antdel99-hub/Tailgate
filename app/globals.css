@@ -222,7 +222,7 @@ header{padding-top:calc(env(safe-area-inset-top) + 2px);padding-bottom:2px;min-h
 .wxbar{margin-top:8px;padding:8px 14px 10px}.wxbar .lbar{margin-top:2px}
 .wxbar+.wxh{background:var(--field);border-radius:14px;margin:8px 0 0;padding:10px 6px}
 /* Outside today: where the weather is for */
-.wxwhere{display:flex;align-items:center;gap:10px;margin:0 0 10px}.wxwhere .i{width:22px;height:22px;color:var(--blaze);flex:none}.wxwhere span{display:grid}.wxwhere b{font-size:16px}.wxwhere small{color:var(--soft);font-size:13px}
+.wxwhere{display:flex;align-items:center;gap:10px;margin:0 0 10px}.wxwhere>span:not(.usehere){flex:1}.wxwhere{flex-wrap:wrap}.wxwhere .usehere{display:flex;align-items:center;gap:6px;flex:none}.usehere.ask{flex:1 0 100%;justify-content:flex-end}.usehere.ask small{margin-right:auto}.usehere.ask button{min-width:72px;justify-content:center}.usehere button{min-height:40px;padding:0 12px;border-radius:99px;font-size:14px;display:flex;align-items:center;gap:5px;background:var(--field)}.usehere button.go{background:var(--blaze);color:#111}.usehere .i{width:16px;height:16px;color:var(--blaze)}.usehere small{color:var(--soft);font-size:13px}.wxwhere .i{width:22px;height:22px;color:var(--blaze);flex:none}.wxwhere span{display:grid}.wxwhere b{font-size:16px}.wxwhere small{color:var(--soft);font-size:13px}
 /* Forecast switch: Hourly, Week, 2 weeks */
 .wxf{background:var(--field);border-radius:14px;margin:8px 0 0;padding:8px 6px 10px}
 .wxf .wxh{background:none;margin:8px 0 0;padding:0 0 4px}
@@ -234,6 +234,9 @@ header{padding-top:calc(env(safe-area-inset-top) + 2px);padding-bottom:2px;min-h
 #drawbar{position:absolute;left:10px;right:10px;bottom:24px;z-index:1003;background:var(--bg);border-radius:16px;padding:10px;box-shadow:0 4px 16px #0007;max-width:520px;margin:0 auto}
 #drawbar .seg{margin-bottom:8px}#drawbar .seg button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px}#drawbar .seg .i{width:18px;height:18px}
 #drawbar .row button{display:flex;align-items:center;justify-content:center;gap:6px}#drawbar .row .i{width:18px;height:18px}
+#drawbar .row.more{margin-bottom:8px}#drawbar .row.more button{background:var(--field)}
+.shb{display:flex;gap:6px;margin-top:6px}.shb button{flex:1}
+.coords{background:var(--field);border-radius:12px;padding:10px 12px;margin:10px 0 4px;max-height:38dvh;overflow:auto;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
 .dread{margin:0 4px 10px;font-size:15px;color:var(--soft)}.dread b{color:var(--ink);font-size:18px}
 .leaflet-container .shlab{background:#000a;color:#fff;border:0;box-shadow:none;font:700 12px/1.2 system-ui;padding:2px 6px;border-radius:6px;white-space:nowrap}.leaflet-container .shlab::before{display:none}
 .leaflet-container:not(.near) .shlab{display:none}
@@ -416,7 +419,7 @@ main>section#s-home .cols{columns:auto;display:flex;flex-direction:column}
 .jump button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;background:var(--field);color:var(--ink);font-size:15px;font-weight:600}
 .jump button[aria-current=true]{background:var(--blaze);color:#111}
 @media(max-width:899px){#s-home .blk[data-j]{border-top:3px solid var(--line);margin-top:22px;padding-top:4px}#s-home .blk[data-j=add]{border-top:0;margin-top:0;padding-top:0}
-  #s-home .blk.sub>h2.sec{font-size:14px;font-stretch:100%;font-weight:700;letter-spacing:0;color:var(--soft);margin:16px 0 6px}}
+  #s-home .blk.sub>h2.sec{font-size:16px;margin:16px 0 6px}}
 @media(min-width:900px){.jump{display:none}}
 @media(min-width:900px){
   main>section#s-home .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
