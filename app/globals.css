@@ -332,3 +332,5 @@ nav button{font-stretch:88%;font-weight:600}
   .hero .brief{font-size:18px}
   .hero::before{background:repeating-radial-gradient(ellipse 34% 120% at 84% 10%,transparent 0 26px,color-mix(in srgb,var(--head) 30%,transparent) 26px 27.500px),repeating-radial-gradient(ellipse 30% 90% at 58% 150%,transparent 0 32px,color-mix(in srgb,var(--head) 18%,transparent) 32px 33.500px)}
 }
+
+.hseg{grid-auto-columns:minmax(0,1fr);margin:0 0 8px}.hseg button{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:40px}.hseg button[aria-pressed=true]{background:var(--spruce);color:#fff}
