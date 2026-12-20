@@ -440,3 +440,10 @@ main>section#s-home .cols{columns:auto;display:flex;flex-direction:column}
 .gmine{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}.gmine p{margin:4px 0 0;color:var(--soft)}
 .gread .linkb{margin-top:12px;min-height:44px}
 .gtext{margin:0;font-size:16px;line-height:1.55}
+/* Suggested spots on the map */
+#drawbar .gchips{margin:0 0 8px;padding:0}
+.spmark{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--blaze);color:#111;font-weight:800;font-size:16px;border:3px solid #111;box-shadow:0 2px 8px #0008}
+.splist{display:grid;gap:6px;max-height:22dvh;overflow-y:auto;margin:0 0 8px}.splist button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--field);padding:8px 10px}.splist b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blaze);color:#111;display:grid;place-items:center}.splist span{display:grid;gap:2px}.splist small{color:var(--soft);font-weight:400;font-size:13px;line-height:1.35}
+.spwhy{margin:6px 0;padding-left:18px;display:grid;gap:4px}
+
+#drawbar.spmin .splist{display:none}
