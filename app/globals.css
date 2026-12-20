@@ -285,3 +285,19 @@ main section>.grp+.item,main section>.grp+h3{margin-top:8px}
 }
 @media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .leaflet-control-layers-toggle{filter:invert(1)}}
 .lohead{margin:18px 0 6px}.lohead .sec{margin:0}
+
+/* Home on a computer: spread across the screen, three columns on big monitors, and the extra cards */
+#s-home .blk.wide{display:none}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:12px 8px}
+.week>div{display:grid;justify-items:center;gap:3px;text-align:center}
+.week small{color:var(--soft);font-size:13px}.week svg{width:26px;height:26px}
+.week b{font-size:17px}.week span{color:var(--soft);font-size:14px}.week em{font-style:normal;font-size:12px;color:#5aa7e0;min-height:15px}
+.week i{font-style:normal;font-size:12px;color:var(--soft);display:flex;align-items:center;gap:2px}.week i svg{width:12px;height:12px;color:var(--blaze)}
+.tiles.two{grid-template-columns:repeat(2,1fr)!important}
+.hmap{height:300px;cursor:pointer;margin:0}
+@media(min-width:900px){
+  #s-home .blk.wide{display:block}
+  main>section#s-home{max-width:none;padding:28px max(40px,calc(50% - 900px)) 48px}
+  #s-home .cols{columns:2 420px;column-gap:28px}
+}
+@media(min-width:1500px){#s-home .cols{columns:3}}
