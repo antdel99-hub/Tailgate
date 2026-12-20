@@ -221,6 +221,12 @@ header{padding-top:calc(env(safe-area-inset-top) + 2px);padding-bottom:2px;min-h
 @media(min-width:900px){.tiles{grid-template-columns:repeat(4,1fr)}}
 .wxbar{margin-top:8px;padding:8px 14px 10px}.wxbar .lbar{margin-top:2px}
 .wxbar+.wxh{background:var(--field);border-radius:14px;margin:8px 0 0;padding:10px 6px}
+/* Forecast switch: Hourly, Week, 2 weeks */
+.wxf{background:var(--field);border-radius:14px;margin:8px 0 0;padding:8px 6px 10px}
+.wxf .wxh{background:none;margin:8px 0 0;padding:0 0 4px}
+.wxseg{margin:0 2px 4px;background:var(--bg)}.wxseg button{min-height:44px;font-size:14px}
+.wxd{display:grid;grid-template-columns:repeat(7,1fr);row-gap:14px;margin-top:8px}
+.wxd>div{display:grid;justify-items:center;gap:2px;font-size:14px;min-width:0}.wxd small{color:var(--soft);font-size:12px;text-align:center;line-height:1.2}.wxd .wi{width:22px;height:22px}.wxd em{font-style:normal;color:var(--soft);font-size:13px}.wxd i{font-style:normal;font-size:11px;color:light-dark(#1f5f94,#5aa9e6);height:13px}.wxd span{font-size:11px;color:var(--soft)}
 .wxm2{background:var(--field);border-radius:14px;margin-top:8px;padding:10px 14px;border-top:0}
 /* ---- Drawing, measuring and map layers ---- */
 #drawbar{position:absolute;left:10px;right:10px;bottom:24px;z-index:1003;background:var(--bg);border-radius:16px;padding:10px;box-shadow:0 4px 16px #0007;max-width:520px;margin:0 auto}
