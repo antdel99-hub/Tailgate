@@ -5,7 +5,8 @@ create table public.crews (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 1 and 60),
   code text not null unique,
-  owner uuid not null references auth.users on delete cascade
+  owner uuid not null references auth.users on delete cascade,
+  solo boolean not null default false   -- a personal map: a crew of one that nobody can join
 );
 create table public.members (
   crew_id uuid not null references public.crews on delete cascade,
@@ -60,7 +61,20 @@ begin
   insert into public.members values (c, auth.uid(), trim(my_name));
   return c;
 end $$;
--- Wrong codes are counted so 6 digits can't be guessed: 10 misses locks joining for an hour.
+-- Your personal map, made the first time you open it.
+create or replace function public.my_map() returns uuid
+language plpgsql security definer set search_path = '' as $
+declare c uuid;
+begin
+  if auth.uid() is null then raise exception 'Sign in first'; end if;
+  select id into c from public.crews where owner = auth.uid() and solo;
+  if c is not null then return c; end if;
+  insert into public.crews (name, code, owner, solo)
+    values ('My map', 'solo-' || gen_random_uuid(), auth.uid(), true) returning id into c;
+  insert into public.members values (c, auth.uid(),
+    coalesce((select name from public.members where user_id = auth.uid() limit 1), 'Me'));
+  return c;
+end $;-- Wrong codes are counted so 6 digits can't be guessed: 10 misses locks joining for an hour.
 create table public.join_tries (
   user_id uuid not null default auth.uid(),
   at timestamptz not null default now()
@@ -178,5 +192,5 @@ grant select, delete, insert, update (title, data) on public.records to authenti
 grant select, insert, update, delete on public.locations to authenticated;
 revoke execute on all functions in schema public from public, anon;
 grant execute on function public.is_member, public.is_owner, public.create_crew,
-  public.join_crew, public.edit_crew, public.remove_member, public.edit_profile, public.can_see to authenticated;
+  public.join_crew, public.edit_crew, public.remove_member, public.edit_profile, public.can_see, public.my_map to authenticated;
 commit;

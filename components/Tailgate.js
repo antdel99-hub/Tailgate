@@ -40,6 +40,7 @@ export default function Tailgate() {
           <div id="mapbox">
             <div id="map"></div>
             <div id="mapsearch"><input id="mq" type="search" placeholder="Search an address or town" autoComplete="off" enterKeyHint="search" /><div id="mqs" className="sug" hidden></div></div>
+            <button id="mapPick" type="button" aria-label="Which map"></button>
             <div id="mapbtns" className="leaflet-control">
               <button id="locate" aria-label="Find me" title="Find me"></button>
               <button id="addPin" aria-label="Add pin" title="Add pin"></button>
