@@ -287,7 +287,7 @@ main section>.grp+.item,main section>.grp+h3{margin-top:8px}
 .lohead{margin:18px 0 6px}.lohead .sec{margin:0}
 
 /* Home on a computer: spread across the screen, three columns on big monitors, and the extra cards */
-#s-home .blk.wide{display:none}
+
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:12px 8px}
 .week>div{display:grid;justify-items:center;gap:3px;text-align:center}
 .week small{color:var(--soft);font-size:13px}.week svg{width:26px;height:26px}
@@ -296,7 +296,6 @@ main section>.grp+.item,main section>.grp+h3{margin-top:8px}
 .tiles.two{grid-template-columns:repeat(2,1fr)!important}
 .hmap{height:300px;cursor:pointer;margin:0}
 @media(min-width:900px){
-  #s-home .blk.wide{display:block}
   main>section#s-home{max-width:none;padding:28px max(40px,calc(50% - 900px)) 48px}
   #s-home .cols{columns:2 420px;column-gap:28px}
 }
@@ -334,3 +333,6 @@ nav button{font-stretch:88%;font-weight:600}
 }
 
 .hseg{grid-auto-columns:minmax(0,1fr);margin:0 0 8px}.hseg button{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:40px}.hseg button[aria-pressed=true]{background:var(--spruce);color:#fff}
+
+@media(max-width:899px){.hmap{height:220px}.week{gap:2px;padding:10px 4px}.week svg{width:22px;height:22px}.week b{font-size:15px}.week span{font-size:13px}.week small{font-size:12px}.week em,.week i{font-size:11px}}
+.tile .tv.tname{font-size:22px;line-height:1.1}
