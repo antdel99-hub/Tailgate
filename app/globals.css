@@ -391,3 +391,16 @@ dialog:focus{outline:none}
 /* Your marker: a cone for the way you face, once the compass is on */
 .cone{display:none;position:absolute;left:-55px;top:-55px;width:110px;height:110px;border-radius:50%;pointer-events:none;background:conic-gradient(from calc(var(--hdg,0deg) - 28deg),#2f7bffaa 0 56deg,transparent 56deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%)}
 .hdg .cone{display:block}
+
+/* Home layout: on a phone one list in a set order; on a computer three columns (two on smaller screens, the crew column under the second) */
+main>section#s-home .cols{columns:auto;display:flex;flex-direction:column}
+#s-home .col{display:contents}
+#s-home .blk{order:var(--o)}
+#s-home .blk.wide{display:none}
+@media(min-width:900px){
+  main>section#s-home .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
+  #s-home .col{display:block}
+  #s-home .blk.wide{display:block}
+  #s-home .c3{grid-column:2}
+}
+@media(min-width:1500px){main>section#s-home .cols{grid-template-columns:1fr 1fr 1fr}#s-home .c3{grid-column:3;grid-row:1}}
