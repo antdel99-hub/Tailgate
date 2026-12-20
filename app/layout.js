@@ -1,5 +1,8 @@
 import 'leaflet/dist/leaflet.css';
 import './globals.css';
+import { Archivo } from 'next/font/google';
+
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
 
 export const metadata = {
   title: 'Tailgate',
@@ -16,7 +19,7 @@ export const viewport = { width: 'device-width', initialScale: 1, viewportFit: '
 export default function RootLayout({ children }) {
   // Sets the saved light or dark choice before the page paints, so it never flashes the other one. Settings in lib/tailgate.js changes it.
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('tg.theme'))||'system'}catch{}" }} /></head>
       <body>{children}</body>
     </html>
