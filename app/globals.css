@@ -1,8 +1,8 @@
 /* Each colour is light-dark(Sun mode, dark). The phone picks, unless Settings sets data-theme on <html>.
    Dark is "forest floor": moss greens, birch-white words, tan headings. Sun mode is warm birch and moss, dark enough words to read in bright sun.
    Blaze orange is the hunter accent in both. --rail: top bar and tabs. --spruce: chosen buttons and icon squares. */
-:root{color-scheme:light dark;--bg:light-dark(#efe9da,#111712);--ink:light-dark(#1b281d,#edf0e4);--soft:light-dark(#4f5b48,#a2ad97);--line:light-dark(#d3c9b0,#2b382b);--field:light-dark(#faf6ec,#1a231b);
-  --rail:light-dark(#2b4430,#17221a);--spruce:light-dark(#3d6b45,#2f4f33);--head:light-dark(#8a5a1c,#c3a46a);--glass:light-dark(#faf6ece6,#121a13d9);--blaze:light-dark(#e65c0b,#ff6a13);--bad:light-dark(#b3261e,#ff8a80)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f0,#0a0a0a);--ink:light-dark(#000000,#ffffff);--soft:light-dark(#4a4a4a,#b5b5b5);--line:light-dark(#d9d9d2,#2c2c2c);--field:light-dark(#ffffff,#171717);
+  --rail:light-dark(#111111,#111111);--spruce:light-dark(#333333,#2e2e2e);--head:light-dark(#000000,#d4ff3a);--glass:light-dark(#ffffffe6,#121212d9);--blaze:light-dark(#ff6a13,#d4ff3a);--bad:light-dark(#b3261e,#ff8a80)}
 [data-theme=light]{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -209,7 +209,7 @@ header{padding-top:calc(env(safe-area-inset-top) + 2px);padding-bottom:2px;min-h
 .wa{width:22px;height:22px;color:var(--blaze)}.wa.sm{width:13px;height:13px;vertical-align:-2px;margin-right:2px;color:var(--soft)}.wa.lg{width:40px;height:40px}.wxstats .wxa{font-size:20px;line-height:22px;color:var(--blaze);font-weight:700}
 .wxh{display:flex;gap:4px;overflow-x:auto;margin:10px -14px -4px;padding:0 14px 6px;scrollbar-width:none}.wxh::-webkit-scrollbar{display:none}
 .wxh>div{flex:0 0 52px;display:grid;justify-items:center;gap:2px;font-size:14px}.wxh small{color:var(--soft);font-size:12px}.wxh .wi{width:22px;height:22px}.wxh i{font-style:normal;font-size:11px;color:light-dark(#1f5f94,#5aa9e6);height:13px}.wxh span{font-size:11px;color:var(--soft)}
-.lbar{position:relative;height:14px;border-radius:7px;background:#0b1a15;margin:10px 0 4px;overflow:hidden}.lb-l{position:absolute;top:0;bottom:0;background:#b8541a}.lb-d{position:absolute;top:0;bottom:0;background:var(--blaze)}.lbar i{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #000}
+.lbar{position:relative;height:14px;border-radius:7px;background:var(--line);margin:10px 0 4px;overflow:hidden}.lb-l{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--blaze) 45%,transparent)}.lb-d{position:absolute;top:0;bottom:0;background:var(--blaze)}.lbar i{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #000}
 .lbt{display:flex;justify-content:space-between;font-size:12px;color:var(--soft)}
 .wxmoon{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}.wxmoon .i{width:18px;height:18px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{background:var(--field);border-radius:14px;padding:10px 12px;display:grid;align-content:start;gap:2px}
@@ -366,3 +366,28 @@ dialog:focus{outline:none}
 .leaflet-control-scale-line{text-shadow:none!important;background:var(--glass)!important;color:var(--ink)!important;border-color:var(--ink)!important;font-family:inherit;font-weight:600;font-size:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .leaflet-container .leaflet-control-attribution{background:var(--glass);color:var(--soft);border-radius:8px 0 0 0;padding:2px 8px;font-family:inherit;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .leaflet-container .leaflet-control-attribution a{color:var(--head)}
+
+/* High visibility: Home top section is the crew name, a blaze bar and today's big numbers */
+.hero::before{content:none!important}
+.bbar{display:block;width:64px;height:7px;background:var(--blaze);border-radius:2px;margin:10px 0 2px}
+.hnum{display:flex;gap:22px;margin-top:12px;flex-wrap:wrap}
+.hnum b{display:block;font-stretch:76%;font-weight:800;font-size:34px;line-height:1;color:light-dark(var(--ink),var(--blaze))}
+.hnum b small{font-size:15px;margin-left:3px;color:var(--soft);font-weight:600}
+.hnum span{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+@media(min-width:900px){.bbar{width:96px;height:9px;margin-top:14px}.hnum{gap:40px;margin-top:16px}.hnum b{font-size:52px}.hnum b small{font-size:20px}.hnum span{font-size:15px}}
+/* Legal light bar: the now marker stands out */
+.lbar{overflow:visible}.lbar i{background:var(--ink);box-shadow:0 0 0 2px var(--field);top:-4px;bottom:-4px;width:4px;border-radius:2px}
+/* Hunt and Fish logs: a ruler edge down each card, like the border of a paper map */
+.item.lg{padding-left:30px;background-image:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--soft) 40%,transparent) 0 1.500px,transparent 1.500px 9px),repeating-linear-gradient(to bottom,color-mix(in srgb,var(--soft) 75%,transparent) 0 1.500px,transparent 1.500px 45px);background-size:7px calc(100% - 28px),14px calc(100% - 28px);background-position:0 14px,0 14px;background-repeat:no-repeat}
+.lg .foot .coord{margin-left:auto;font-size:12px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+/* Map compass */
+#compass{position:absolute;left:10px;top:112px;z-index:1000;width:84px;min-height:0;padding:6px 4px 5px;border-radius:16px;display:grid;justify-items:center;gap:1px;background:var(--glass);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px #0005}
+#compass svg{width:68px;height:68px}#compass span{font-size:11.500px;font-weight:700;white-space:nowrap}
+#compass line{stroke:var(--soft);stroke-width:1.200}#compass line.mj{stroke:var(--ink);stroke-width:2.400}
+#compass .n{fill:var(--ink);font:800 11px Archivo,system-ui;text-anchor:middle}
+#compass .face{fill:color-mix(in srgb,#2f7bff 45%,transparent);stroke:#2f7bff;stroke-width:1.500}
+#compass .wnd{stroke:var(--blaze);stroke-width:4;stroke-linecap:round}#compass .wndh{fill:var(--blaze)}#compass .ctr{fill:var(--ink)}
+@media(min-width:900px){#compass{left:16px;top:124px}}
+/* Your marker: a cone for the way you face, once the compass is on */
+.cone{display:none;position:absolute;left:-55px;top:-55px;width:110px;height:110px;border-radius:50%;pointer-events:none;background:conic-gradient(from calc(var(--hdg,0deg) - 28deg),#2f7bffaa 0 56deg,transparent 56deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%)}
+.hdg .cone{display:block}

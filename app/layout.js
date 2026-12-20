@@ -14,7 +14,7 @@ export const metadata = {
   other: { 'apple-mobile-web-app-capable': 'yes' },
   formatDetection: { telephone: false },
 };
-export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#2b4430' }, { media: '(prefers-color-scheme: dark)', color: '#17221a' }] };
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#111111' }, { media: '(prefers-color-scheme: dark)', color: '#111111' }] };
 
 export default function RootLayout({ children }) {
   // Sets the saved light or dark choice before the page paints, so it never flashes the other one. Settings in lib/tailgate.js changes it.
