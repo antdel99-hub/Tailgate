@@ -463,3 +463,9 @@ dialog .gpatneed{border:0;padding:0;margin:0}
 @media(max-width:400px){.hnum{gap:14px}.hnum b{font-size:30px}.hnum b small{font-size:13px;margin-left:2px}}
 /* Add pin stays lit while it waits for a tap on the map */
 #mapbtns #addPin.on{background-color:var(--blaze);color:#140800;border-color:var(--blaze)}
+/* Boat launch popup: a satellite close-up of the launch, the launch at the centre */
+.bsat{position:relative;width:280px;height:160px;overflow:hidden;border-radius:10px;margin:0 0 8px;background:#2b3a33}
+.bsat img{position:absolute;width:256px;height:256px;max-width:none}
+.bsat i{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0a7d8c,0 1px 4px #0008}
+.bsat small{position:absolute;right:0;bottom:0;padding:1px 5px;font-size:10px;line-height:1.4;color:#fff;background:#0008;border-top-left-radius:6px}
+.bsat small.ap{right:auto;bottom:auto;left:0;top:0;border-radius:0 0 6px 0;font-size:11px;font-weight:600}
