@@ -21,7 +21,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('tg.theme'))||'system'}catch{}" }} /></head>
-      <body>{children}</body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
