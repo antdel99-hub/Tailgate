@@ -52,7 +52,7 @@ export default function Tailgate() {
             </div>
             <div id="shootKey" hidden></div>
             <div id="drawbar" hidden></div>
-            <div id="place" hidden><i></i><div><button id="placeNo">Cancel</button><button id="placeYes" className="go">Pin this spot</button></div></div>
+            <div id="place" role="status" hidden><span>Tap the map where the pin goes. Drag to move the map.</span><button id="placeNo">Cancel</button></div>
           </div>
           <div id="people"></div>
         </section>

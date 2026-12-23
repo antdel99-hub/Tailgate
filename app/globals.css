@@ -34,9 +34,9 @@ h1{font-size:30px;line-height:1.1;margin:0;letter-spacing:-.02em}h2{font-size:20
 #mapbox{flex:1;position:relative;isolation:isolate}#map{position:absolute;inset:0;background:var(--field)}
 #maptools{position:absolute;right:10px;bottom:26px;z-index:1000;display:grid;gap:8px}
 #maptools button,#place button{box-shadow:0 2px 8px #0005;background:#fff;color:#10201b}#maptools button.go,#place button.go{background:var(--blaze);color:#140800}
-#place{position:absolute;inset:0;z-index:1001;pointer-events:none;display:grid;place-items:center}
-#place i{width:34px;height:34px;border:4px solid var(--blaze);border-radius:50%;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff}
-#place div{position:absolute;bottom:26px;display:flex;gap:8px;pointer-events:auto}
+#place{position:absolute;left:10px;right:10px;bottom:24px;z-index:1003;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 4px 16px #0007}
+#place[hidden]{display:none}#place span{flex:1;font-weight:600}#place button{flex:none}
+.placing,.placing .leaflet-interactive{cursor:crosshair!important}.placing .leaflet-marker-pane,.placing .leaflet-overlay-pane .leaflet-interactive,.placing .leaflet-tooltip-pane{pointer-events:none!important}
 #people{max-height:34%;overflow-y:auto;padding:8px 16px;border-top:1px solid var(--line)}
 #people button{display:flex;width:100%;justify-content:space-between;gap:12px;background:none;padding:6px 0;text-align:left;border-radius:0}
 #people span{color:var(--soft);font-weight:400;font-size:15px;text-align:right}
@@ -425,9 +425,15 @@ main>section#s-home .cols{columns:auto;display:flex;flex-direction:column}
   main>section#s-home .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
   #s-home .col{display:block}
   #s-home .blk.wide{display:block}
-  #s-home .c3{grid-column:2}
+  /* Two columns: the crew column goes under the weather, and the second column runs down beside both, so neither side ends far short of the other */
+  main>section#s-home .cols{grid-template-rows:auto 1fr}
+  #s-home .c1{grid-column:1;grid-row:1}
+  #s-home .c2{grid-column:2;grid-row:1/span 2}
+  #s-home .c3{grid-column:1;grid-row:2}
+  /* Home columns are never wide enough for four weather tiles in a row */
+  #s-home .tiles{grid-template-columns:1fr 1fr}
 }
-@media(min-width:1500px){main>section#s-home .cols{grid-template-columns:1fr 1fr 1fr}#s-home .c3{grid-column:3;grid-row:1}}
+@media(min-width:1500px){main>section#s-home .cols{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto}#s-home .c2{grid-row:1}#s-home .c3{grid-column:3;grid-row:1}}
 
 /* The guide: Today's read on Hunt and Fish, and the species notes */
 .gchips{position:relative;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px}.gchips::-webkit-scrollbar{display:none}.gchips button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;background:var(--field);font-size:15px}.gchips button[aria-pressed=true]{background:var(--blaze);color:#111}
@@ -452,3 +458,8 @@ main>section#s-home .cols{columns:auto;display:flex;flex-direction:column}
 .gpatneed{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}.gpatneed b{color:var(--ink)}
 dialog .gpatneed{border:0;padding:0;margin:0}
 #drawbar .spsave{margin:-2px 0 8px;font-size:13.5px;color:var(--soft)}#drawbar .spsave .linkb{min-height:32px;font-size:13.5px;font-weight:600;color:var(--ink)}
+/* Small phones (iPhone SE, compact Androids): the three hero numbers stay on one line, and Use my location drops under the place name instead of squeezing it */
+.wxwhere>span:not(.usehere){flex:1 1 190px;min-width:0}
+@media(max-width:400px){.hnum{gap:14px}.hnum b{font-size:30px}.hnum b small{font-size:13px;margin-left:2px}}
+/* Add pin stays lit while it waits for a tap on the map */
+#mapbtns #addPin.on{background-color:var(--blaze);color:#140800;border-color:var(--blaze)}
