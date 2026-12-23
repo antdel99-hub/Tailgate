@@ -62,7 +62,7 @@ input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);ba
 #gate{position:fixed;inset:0;z-index:5;background:var(--rail);color:#fff;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 40px) 20px 40px}
 #gate>div{max-width:420px;margin:auto;display:grid;gap:18px}#gate h1{font-size:44px}#gate form{display:grid;gap:14px}
 #gate input{background:#fff;color:#10201b}
-.remember{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:400;cursor:pointer}.remember input{width:26px;height:26px;min-height:0;margin:0;flex:none;accent-color:var(--blaze)}#gate button:not(.go){background:#ffffff1f;color:#fff}#gate .err{color:#ffc9b0}#gate p{margin:0}
+.remember{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:400;cursor:pointer}.remember input{width:26px;height:26px;min-height:0;margin:0;flex:none;accent-color:var(--blaze)}#gate button:not(.go){background:#ffffff1f;color:#fff}#gate .err{color:#ffc9b0}#gate button.forgot{background:none;text-decoration:underline;font-weight:400;min-height:44px}#gate p{margin:0}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px);margin:auto;max-width:480px;background:#10201b;color:#fff;border:1px solid #ffffff40;padding:12px 16px;border-radius:12px;z-index:9}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--field);border-radius:12px;padding:4px;margin-bottom:14px}.seg button{background:none;border-radius:9px;padding:6px}
 [aria-pressed=true]:not(.check){background:var(--spruce);color:#fff}.seg [aria-pressed=true]{background:var(--spruce)}
@@ -190,7 +190,7 @@ nav .dx{display:none}
 .emerg{margin:12px 0;padding:10px 14px;border-radius:12px;border:2px solid var(--bad)}.emerg p{margin:4px 0;white-space:pre-line}.emerg a{color:inherit;font-weight:600}
 .owe{margin:6px 0}
 #mapbtns button.on{box-shadow:0 0 0 3px var(--blaze)}
-.adds{grid-template-columns:repeat(4,1fr);grid-auto-flow:row}
+.adds{grid-template-columns:repeat(var(--qn,4),1fr);grid-auto-flow:row}
 #print{display:none}
 @media print{body{display:block;height:auto;overflow:visible;padding:0!important;background:#fff;color:#000;font-size:13px}
   body>*:not(#print){display:none!important}#print{display:block}#print h1{font-size:24px}#print h2{font-size:16px;margin:16px 0 4px;border-bottom:1px solid #999}#print ul{margin:0;padding-left:0;list-style:none}#print li{margin:2px 0}}
@@ -418,7 +418,7 @@ main>section#s-home .cols{columns:auto;display:flex;flex-direction:column}
 .jump{position:sticky;top:-16px;z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 6px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line)}.jump::-webkit-scrollbar{display:none}
 .jump button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;background:var(--field);color:var(--ink);font-size:15px;font-weight:600}
 .jump button[aria-current=true]{background:var(--blaze);color:#111}
-@media(max-width:899px){#s-home .blk[data-j]{border-top:3px solid var(--line);margin-top:22px;padding-top:4px}#s-home .blk[data-j=add]{border-top:0;margin-top:0;padding-top:0}
+@media(max-width:899px){#s-home .blk[data-j]{border-top:3px solid var(--line);margin-top:22px;padding-top:4px}#s-home .blk.first{border-top:0;margin-top:0;padding-top:0}
   #s-home .blk.sub>h2.sec{font-size:16px;margin:16px 0 6px}}
 @media(min-width:900px){.jump{display:none}}
 @media(min-width:900px){
@@ -434,6 +434,19 @@ main>section#s-home .cols{columns:auto;display:flex;flex-direction:column}
   #s-home .tiles{grid-template-columns:1fr 1fr}
 }
 @media(min-width:1500px){main>section#s-home .cols{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto}#s-home .c2{grid-row:1}#s-home .c3{grid-column:3;grid-row:1}}
+/* A Home someone arranged themselves: two or three equal columns, filled in their order (see homeBalance) */
+@media(min-width:900px){main>section#s-home .cols.cust{grid-template-columns:repeat(var(--n,2),1fr);grid-template-rows:auto}#s-home .cols.cust .col{grid-column:auto;grid-row:1}}
+.hcustp{margin:28px 0 0;text-align:center}.hcustb{display:inline-flex;align-items:center;gap:8px;color:var(--soft)}.hcustb .i{width:18px;height:18px}
+/* Customize Home: a list to tick and reorder */
+.sort{list-style:none;margin:0 0 6px;padding:0;border-radius:14px;background:var(--field)}
+.sort li{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 2px;border-top:1px solid var(--line);background:var(--field);border-radius:inherit}.sort li:first-child{border-top:0}
+.sort li.drag{position:relative;z-index:1;box-shadow:0 6px 20px #0006;border-radius:12px}
+.sort .grip{display:grid;place-items:center;width:36px;min-height:44px;flex:none;color:var(--soft);cursor:grab;touch-action:none}.sort li.drag .grip{cursor:grabbing}
+.sort label{flex:1;display:flex;align-items:center;gap:12px;min-width:0;min-height:44px;cursor:pointer}
+.sort input{width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:var(--blaze)}
+.sort label span{display:grid;min-width:0}.sort small{color:var(--soft);font-size:13px;font-weight:400}
+.sort .mv{display:flex;gap:4px;flex:none}.sort .mv button{min-width:40px;min-height:40px;padding:0;background:var(--bg)}
+.hcust .fine .i{width:16px;height:16px;vertical-align:-3px}
 
 /* The guide: Today's read on Hunt and Fish, and the species notes */
 .gchips{position:relative;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px}.gchips::-webkit-scrollbar{display:none}.gchips button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;background:var(--field);font-size:15px}.gchips button[aria-pressed=true]{background:var(--blaze);color:#111}

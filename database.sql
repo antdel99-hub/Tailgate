@@ -185,8 +185,18 @@ create table public.push_subs (
 alter table public.push_subs enable row level security;
 create policy own on public.push_subs for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 
+-- Each person's own choices that follow them to every device: for now, how their Home is laid out. Only they can see or change it.
+create table public.prefs (
+  user_id uuid primary key default auth.uid() references auth.users on delete cascade,
+  home jsonb not null default '{}' check (pg_column_size(home) < 4000),
+  updated_at timestamptz not null default now()
+);
+alter table public.prefs enable row level security;
+create policy own on public.prefs for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
 revoke all on public.crews, public.members, public.records, public.locations from anon, authenticated;
 grant select, insert, update, delete on public.push_subs to authenticated;
+grant select, insert, update on public.prefs to authenticated;
 grant select, delete on public.crews, public.members to authenticated;
 grant select, delete, insert, update (title, data) on public.records to authenticated;
 grant select, insert, update, delete on public.locations to authenticated;
