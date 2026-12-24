@@ -277,8 +277,8 @@ main section>.grp+.item,main section>.grp+h3{margin-top:8px}
   #crewName{font-size:18px}
   nav{top:0;width:84px;padding:10px 8px;gap:2px;border-right:1px solid var(--line)}
   /* The logo is the Home button on a computer */
-  nav button[data-t=home],nav button[data-t=home][aria-current=page]{flex:none;width:44px;height:44px;min-height:44px;margin:0 auto 10px;padding:0;font-size:0;border-radius:12px;box-shadow:none;background:var(--blaze) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%23111'%3E%3Cpath d='M8 34l4-9 4 9zM10 28l2-5 2 5zM32 34l4-10 4 10zM34 28l2-5 2 5z'/%3E%3Cpath fill-rule='evenodd' d='M14 36L24 15l10 21zM24 36l-4-8h8z'/%3E%3C/g%3E%3Cpath d='M21 13l3 3 3-3M7 37h34' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
-  nav button[data-t=home] .i{display:none}
+  nav button[data-t=home],nav button[data-t=home][aria-current=page]{flex:none;width:44px;height:44px;min-height:44px;margin:0 auto 10px;padding:0;font-size:0;border-radius:12px;box-shadow:none;background:var(--blaze);color:#111;gap:0}
+  nav button[data-t=home] .i,nav button[data-t=home][aria-current=page] .i{width:44px;height:44px;margin:0;color:#111}
   nav button[data-t=home]:hover{filter:brightness(1.08)}
   nav button{flex-direction:column;justify-content:center;gap:4px;min-height:62px;padding:6px 0;font-size:11px;text-align:center}
   nav button .i{width:24px;height:24px}
@@ -515,3 +515,6 @@ dialog .seg{margin-bottom:0}
 .leaflet-touch .leaflet-control-layers-toggle{width:48px;height:48px}
 #mapbtns button,.leaflet-touch #mapbtns button{width:48px;height:48px;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 10px #0005}
 #mapPick{min-height:40px}
+/* The Home button's moose. On a phone it is a bit bigger than the other tab icons, on a lime square while Home is open */
+nav .moose{fill:currentColor;stroke:none}
+@media(max-width:899px){nav button .moose{width:30px;height:30px;margin:-3px 0 -1px;padding:0;border-radius:8px}}
