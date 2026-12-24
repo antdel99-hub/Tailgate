@@ -28,6 +28,7 @@ Update: push to `main` on GitHub. Vercel builds it and puts it live.
 | `lib/lists.js` | Trip types, Tailgate's starter packing lists, and the suggested packing lists, meal plans and prep reminders for a trip |
 | `lib/reminders.js` | Reminders for Home, the calendar and notifications: trips, crew reminders, tasks, seasons in your zones, licences |
 | `lib/sky.js` | Sunrise, sunset and legal light, moon and feeding times, worked out on the phone. Weather from Open-Meteo (free, no key) for Home and for filling in hunts and catches |
+| `lib/home-icon.js` | The moose on the Home button |
 | `lib/units.js` | Weights and lengths: saved in kg and cm, shown in lb, ft and in, or kg and m |
 | `app/api/push/route.js` | The morning job (`vercel.json`, 12:00 UTC) that sends due reminders to phones with notifications on |
 | `lib/photo.js` | Shrinks a photo on the phone before upload and strips its location details. Photos are stored privately per crew in Supabase Storage |
