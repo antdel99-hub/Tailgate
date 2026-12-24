@@ -60,7 +60,6 @@ export default function Tailgate() {
         <section id="s-fish" hidden></section>
         <section id="s-camp" hidden></section>
         <section id="s-trip" hidden></section>
-        <section id="s-crew" hidden></section>
         <section id="s-settings" hidden></section>
         <section id="s-remind" hidden></section>
         <section id="s-loadout" hidden></section>
