@@ -481,3 +481,37 @@ dialog .gpatneed{border:0;padding:0;margin:0}
 .bsat i{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0a7d8c,0 1px 4px #0008}
 .bsat small{position:absolute;right:0;bottom:0;padding:1px 5px;font-size:10px;line-height:1.4;color:#fff;background:#0008;border-top-left-radius:6px}
 .bsat small.ap{right:auto;bottom:auto;left:0;top:0;border-radius:0 0 6px 0;font-size:11px;font-weight:600}
+/* ---- Even spacing: buttons, headings and rows line up the same way on every screen ---- */
+/* A screen that opens with a heading starts at the same height as the others */
+main>section>.sec:first-child{margin-top:0}
+/* A heading with a button beside it: both on one line */
+.top h2{margin:0}
+main section>.top:not(:first-child){margin-top:18px}
+main section>.seg+.top{margin-top:0}
+main section>.tseg~.top{margin-top:0}
+main section>h3{margin-bottom:6px}
+.hello+.fine{margin-top:8px!important}
+/* Trip buttons: equal gaps, and every row is filled */
+main section>.row+.tools,.tools+.tools{margin-top:10px}
+.tools{gap:10px;margin-bottom:12px}
+@media(max-width:899px){.tools button{flex:1 1 40%;padding-inline:8px}}
+/* Leaderboard: the name keeps its room and the result wraps */
+.rank>div{flex:1 0 auto;max-width:55%}.rank .who{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .who{padding:10px 0;margin:-10px 0}
+.rank>.dot,.rank>.av,.rank>span{flex:none}.rank>b{flex:0 1 auto;min-width:0;margin-left:auto;text-align:right;line-height:1.25;text-wrap:balance}@media(max-width:899px){.rank>b{font-size:16px}}
+.lg .badge{margin-left:4px}
+/* Forms and guides: one gap between things, a little more above a heading */
+dialog form>.sec,dialog .pad>.sec{margin:10px 0 -6px}
+dialog .pad>div>.sec{margin-top:10px}
+dialog form>.fine,dialog .pad>.fine,dialog .gtext{margin:0!important}
+dialog .sort{margin:0}
+dialog .grp>.empty{margin:0;padding:14px}
+/* Four choices don't fit across a phone, so two by two */
+@media(max-width:520px){dialog .seg:has(>:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}dialog .seg:has(>:nth-child(4)) button{min-height:44px}}
+dialog .seg{margin-bottom:0}
+/* Phone Home: all four section buttons fit across */
+.jump button{flex:1 0 auto;padding:0 10px}
+/* Map: the layers button matches the ones under it */
+.leaflet-touch .leaflet-control-layers-toggle{width:48px;height:48px}
+#mapbtns button,.leaflet-touch #mapbtns button{width:48px;height:48px;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 10px #0005}
+#mapPick{min-height:40px}
