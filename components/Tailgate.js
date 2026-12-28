@@ -50,11 +50,14 @@ export default function Tailgate() {
             <div id="maptools">
               <button id="share" className="go">Share my location</button>
             </div>
+            <div id="mapinfo">
+              <button id="infoBtn" type="button" aria-label="About positions on this map" title="About positions on this map" aria-expanded="false" aria-controls="infoPop"></button>
+              <div id="infoPop" role="note" hidden>Positions can be old or off by a long way. Never use them to judge a safe shot, and don&apos;t count on this in an emergency.</div>
+            </div>
             <div id="shootKey" hidden></div>
             <div id="drawbar" hidden></div>
             <div id="place" role="status" hidden><span>Tap the map where the pin goes. Drag to move the map.</span><button id="placeNo">Cancel</button></div>
           </div>
-          <div id="people"></div>
         </section>
         <section id="s-hunt" hidden></section>
         <section id="s-fish" hidden></section>
