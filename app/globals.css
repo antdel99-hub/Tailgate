@@ -228,7 +228,7 @@ header{padding-top:calc(env(safe-area-inset-top) + 2px);padding-bottom:2px;min-h
 #drawbar .seg{margin-bottom:8px}#drawbar .seg button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px}#drawbar .seg .i{width:18px;height:18px}
 #drawbar .row button{display:flex;align-items:center;justify-content:center;gap:6px}#drawbar .row .i{width:18px;height:18px}
 #drawbar .row.more{margin-bottom:8px}#drawbar .row.more button{background:var(--field)}
-.shb{display:flex;gap:6px;margin-top:6px}.shb button{flex:1}
+.shb{display:flex;gap:6px;margin-top:6px}.shb button{flex:1 1 auto}.leaflet-popup-content .shb button.bad{background:#b3261e;color:#fff}
 .coords{background:var(--field);border-radius:12px;padding:10px 12px;margin:10px 0 4px;max-height:38dvh;overflow:auto;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
 .dread{margin:0 4px 10px;font-size:15px;color:var(--soft)}.dread b{color:var(--ink);font-size:18px}
 .leaflet-container .shlab{background:#000a;color:#fff;border:0;box-shadow:none;font:700 12px/1.2 system-ui;padding:2px 6px;border-radius:6px;white-space:nowrap}.leaflet-container .shlab::before{display:none}
