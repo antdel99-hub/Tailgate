@@ -37,10 +37,6 @@ h1{font-size:30px;line-height:1.1;margin:0;letter-spacing:-.02em}h2{font-size:20
 #place{position:absolute;left:10px;right:10px;bottom:24px;z-index:1003;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 4px 16px #0007}
 #place[hidden]{display:none}#place span{flex:1;font-weight:600}#place button{flex:none}
 .placing,.placing .leaflet-interactive{cursor:crosshair!important}.placing .leaflet-marker-pane,.placing .leaflet-overlay-pane .leaflet-interactive,.placing .leaflet-tooltip-pane{pointer-events:none!important}
-#people{max-height:34%;overflow-y:auto;padding:8px 16px;border-top:1px solid var(--line)}
-#people button{display:flex;width:100%;justify-content:space-between;gap:12px;background:none;padding:6px 0;text-align:left;border-radius:0}
-#people span{color:var(--soft);font-weight:400;font-size:15px;text-align:right}
-#people small{display:block;color:var(--soft);font-size:13px;padding:4px 0}
 .mk{transform:translate(-50%,-100%);position:absolute;white-space:nowrap;background:var(--c);color:#fff;font:600 13px/1 system-ui;padding:6px 8px;border-radius:8px;border:2px solid #fff;box-shadow:0 2px 6px #0007}
 .mk.old{opacity:.65}.mk.p{--c:#12332a}.mk.u{--c:#b83f00}.mk.me{--c:#1558d6}
 /* A bubble standing in for several pins */
@@ -155,9 +151,8 @@ nav .dx{display:none}
 .leaflet-control-layers-separator{margin:4px 0!important}
 .leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}
 #mapbtns{margin-top:10px!important}
-#shootKey{bottom:44px}
+#shootKey{bottom:84px}
 #maptools{bottom:30px}
-#people{border-top:1px solid var(--line);background:var(--bg)}
 .leaflet-control-attribution{font-size:10px}
 /* Desktop: a side bar with the crew name and every page, the map fills the window with the crew in a panel beside it */
 @media(min-width:900px){
@@ -176,8 +171,6 @@ nav .dx{display:none}
   #demo,#bar{padding-inline:24px}
   main>section:not(#s-map){padding:28px calc(50% - 400px) 48px}
   #s-map{flex-direction:row}
-  #people{max-height:none;width:300px;flex:none;border-top:0;border-left:1px solid var(--line);padding:16px 18px}
-  #people::before{content:'Crew on the map';display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
   #mapsearch{right:auto;width:380px}
   #toast{bottom:24px;left:248px}
   .grp button:hover,.item:hover{background:#ffffff08}
@@ -290,8 +283,6 @@ main section>.grp+.item,main section>.grp+h3{margin-top:8px}
   #s-home .cols{columns:2;column-gap:28px}
   #s-home .blk{break-inside:avoid;padding-top:1px}
   #s-home .blk>.sec:first-child{margin-top:14px}
-  #people{position:fixed;left:100px;bottom:40px;width:300px;max-height:42vh;z-index:1001;border:1px solid var(--line);border-radius:16px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 30px #0006}
-  #people:empty{display:none}
   #mapsearch{left:16px;top:16px;width:420px}
   #mapsearch input{border-radius:14px}
   #mapPick{left:16px;top:72px}
@@ -327,7 +318,6 @@ h1{font-size:34px}
 .tile small,.week small{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--soft)}
 .tile .tv{font-size:34px}
 nav button{font-stretch:88%;font-weight:600}
-#people::before{text-transform:none;letter-spacing:0;font-size:16px;font-stretch:82%;color:var(--head)}
 .hero{position:relative;isolation:isolate;overflow:hidden;flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;padding:22px 18px 22px 20px;border-radius:20px;background:var(--field);margin:0 0 4px}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:repeating-radial-gradient(ellipse 70% 95% at 88% 18%,transparent 0 15px,color-mix(in srgb,var(--head) 30%,transparent) 15px 16.500px),
@@ -353,8 +343,6 @@ nav button{font-stretch:88%;font-weight:600}
 
 @media(max-width:899px){.hmap{height:220px}.week{gap:2px;padding:10px 4px}.week svg{width:22px;height:22px}.week b{font-size:15px}.week span{font-size:13px}.week small{font-size:12px}.week em,.week i{font-size:11px}}
 .tile .tv.tname{font-size:22px;line-height:1.1}
-#people::before{content:none!important}
-#people small{display:block;margin:0;font-size:13px;line-height:1.4}
 .wmk b{font-size:13px}.wmk svg{stroke-width:2.2}
 dialog:focus{outline:none}
 
@@ -520,3 +508,10 @@ dialog .seg{margin-bottom:0}
 /* The Home button's moose. On a phone it is a bit bigger than the other tab icons, on a lime square while Home is open */
 nav .moose{fill:currentColor;stroke:none}
 @media(max-width:899px){nav button .moose{width:30px;height:30px;margin:-3px 0 -1px;padding:0;border-radius:8px}}
+/* Map: the "i" bottom left opens the safety note about positions in a small window above it */
+#mapinfo{position:absolute;left:10px;bottom:30px;z-index:1001}
+#infoBtn{width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--glass);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px #0005}
+#infoBtn .i{width:24px;height:24px}
+#infoPop{position:absolute;left:0;bottom:54px;width:min(300px,calc(100vw - 88px));padding:12px 14px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 16px #0007;font-size:14px;line-height:1.4}
+#infoPop[hidden]{display:none}
+@media(min-width:900px){#mapinfo{left:16px}}
