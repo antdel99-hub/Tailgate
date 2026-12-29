@@ -10,7 +10,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(T).then(c => c.match(key)).then(hit => hit || fetch(e.request)));
     return;
   }
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/parcels/')) return;
   e.respondWith((async () => {
     const c = await caches.open(C);
     // File names under _next/static change with every version, so a stored copy is never stale.
