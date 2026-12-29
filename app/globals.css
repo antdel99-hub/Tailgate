@@ -38,6 +38,7 @@ h1{font-size:30px;line-height:1.1;margin:0;letter-spacing:-.02em}h2{font-size:20
 #place[hidden]{display:none}#place span{flex:1;font-weight:600}#place button{flex:none}
 .placing,.placing .leaflet-interactive{cursor:crosshair!important}.placing .leaflet-marker-pane,.placing .leaflet-overlay-pane .leaflet-interactive,.placing .leaflet-tooltip-pane{pointer-events:none!important}
 .mk{transform:translate(-50%,-100%);position:absolute;white-space:nowrap;background:var(--c);color:#fff;font:600 13px/1 system-ui;padding:6px 8px;border-radius:8px;border:2px solid #fff;box-shadow:0 2px 6px #0007}
+/* Not sent yet, waiting for signal */.mk.wait{border-style:dashed;opacity:.8}
 .mk.old{opacity:.65}.mk.p{--c:#12332a}.mk.u{--c:#b83f00}.mk.me{--c:#1558d6}
 /* A bubble standing in for several pins */
 .mk.cl{--c:#12332a;transform:translate(-50%,-50%);min-width:40px;height:40px;padding:0 10px;border:3px solid #fff;border-radius:20px;display:grid;place-items:center;font-size:16px;box-shadow:0 0 0 4px #12332a55,0 2px 6px #0007;cursor:pointer}
